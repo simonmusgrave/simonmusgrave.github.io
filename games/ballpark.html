@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ballpark · Simon Musgrave</title>
+  <meta name="description" content="A short estimating game: place a figure on a blank scale by eye, and see how close the estimate was.">
+  <link rel="icon" href="../favicon.ico">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../tools/tool.css">
+  <link rel="stylesheet" href="game.css">
+  <link rel="stylesheet" href="ballpark.css">
+  <script>try { document.documentElement.dataset.theme = localStorage.theme || "" } catch {}</script>
+  <script src="../script.js" defer></script>
+  <script src="brush.js" defer></script>
+  <script src="ballpark.js" defer></script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5VM2JMB6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+</head>
+<body class="tool">
+<header class="tool-head">
+  <h1><a href="./" aria-label="Ballpark: back to the games"><span aria-hidden="true">←</span>Ballpark</a></h1>
+  <span class="tool-actions"><button type="button" class="ballpark-reset">Reset</button><button type="button" popovertarget="how">How it works</button></span>
+</header>
+
+<main>
+    <div id="how" class="how flow" popover>
+      <p>Each round gives a figure and a scale, such as 1,840 on a scale from 0 to 5,000. Place the figure on the line by eye: click or tap where it belongs, or move along the line with the arrow keys and press Enter.</p>
+      <p>The true position is then marked, and the estimate is scored by how far it was from the figure, as a share of the whole scale. Anything within 3% counts towards a run of close estimates.</p>
+      <p>Your record stays in this browser only. Reset clears it.</p>
+      <button type="button" popovertarget="how" popovertargetaction="hide">Close</button>
+    </div>
+    <noscript><p>This game requires JavaScript, which is turned off in this browser.</p></noscript>
+
+  <figure class="ballpark" hidden>
+    <div class="ballpark-ask">
+      <p class="ballpark-figure" aria-live="polite"></p>
+      <p class="ballpark-scale"></p>
+    </div>
+
+    <div class="ballpark-line" tabindex="0" role="slider" aria-label="Place the figure on the scale" aria-valuemin="0">
+      <span class="ballpark-guide" aria-hidden="true"></span>
+      <span class="ballpark-mark" data-mark="target" aria-hidden="true"><span></span></span>
+      <span class="ballpark-mark" data-mark="guess" aria-hidden="true"><span></span></span>
+      <span class="ballpark-end" data-end="0" aria-hidden="true">0</span>
+      <span class="ballpark-end" data-end="1" aria-hidden="true"></span>
+    </div>
+
+    <div class="ballpark-after">
+      <div class="ballpark-result" aria-live="polite"><p class="ballpark-grade"></p><p class="ballpark-detail"></p></div>
+      <button type="button" class="ballpark-next">Next figure</button>
+    </div>
+
+    <dl class="ballpark-record">
+      <div><dt>Rounds</dt><dd data-stat="rounds">0</dd></div>
+      <div><dt>Average</dt><dd data-stat="average">-</dd></div>
+      <div><dt>Best</dt><dd data-stat="best">-</dd></div>
+      <div><dt>Run</dt><dd data-stat="run">0</dd></div>
+    </dl>
+  </figure>
+</main>
+</body>
+</html>

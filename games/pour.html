@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pour · Simon Musgrave</title>
+  <meta name="description" content="Fill an oddly shaped glass to a given share, such as 40%, by eye.">
+  <link rel="icon" href="../favicon.ico">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../tools/tool.css">
+  <link rel="stylesheet" href="game.css">
+  <link rel="stylesheet" href="pour.css">
+  <script>try { document.documentElement.dataset.theme = localStorage.theme || "" } catch {}</script>
+  <script src="../script.js" defer></script>
+  <script src="brush.js" defer></script>
+  <script src="pour.js" defer></script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5VM2JMB6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+</head>
+<body class="tool">
+<header class="tool-head">
+  <h1><a href="./" aria-label="Pour: back to the games"><span aria-hidden="true">←</span>Pour</a></h1>
+  <span class="tool-actions"><button type="button" class="game-reset">Reset</button><button type="button" popovertarget="how">How it works</button></span>
+</header>
+
+<main>
+    <div id="how" class="how flow" popover>
+      <p>Each round asks for a share of the glass, such as 40%. Press and hold anywhere on the glass, or hold the space bar, to pour at a steady rate, and let go when you think that share of the glass is full. The level rises faster where the glass is narrow, so the height is a poor guide.</p>
+      <p>The level for the share asked is then marked in ink, and yours in the accent. The pour is scored by how many percentage points it was from the share asked.</p>
+      <p>Your record stays in this browser only. Reset clears it.</p>
+      <button type="button" popovertarget="how" popovertargetaction="hide">Close</button>
+    </div>
+    <noscript><p>This game requires JavaScript, which is turned off in this browser.</p></noscript>
+
+  <figure class="game pour" hidden>
+    <p class="game-ask">Fill the glass to a given share. Press and hold to pour.</p>
+    <div class="game-stage"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Pour"></svg></div>
+    <div class="game-after">
+      <p class="game-grade" aria-live="polite"></p>
+      <p class="game-detail"></p>
+      <button type="button" class="game-next">Next</button>
+    </div>
+    <dl class="game-record">
+      <div><dt>Rounds</dt><dd data-stat="rounds">0</dd></div>
+      <div><dt>Average</dt><dd data-stat="average">-</dd></div>
+      <div><dt>Best</dt><dd data-stat="best">-</dd></div>
+    </dl>
+  </figure>
+</main>
+</body>
+</html>

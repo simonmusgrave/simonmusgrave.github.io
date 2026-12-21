@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mortgage Calculator · Simon Musgrave</title>
+  <meta name="description" content="Work out the monthly payment, total interest and total repaid on a mortgage, with the effect of overpaying.">
+  <link rel="icon" href="../favicon.ico">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="tool.css">
+  <link rel="stylesheet" href="mortgage-calculator.css">
+  <script>try { document.documentElement.dataset.theme = localStorage.theme || "" } catch {}</script>
+  <script src="../script.js" defer></script>
+  <script src="mortgage-calculator.js" defer></script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5VM2JMB6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+</head>
+<body class="tool">
+<header class="tool-head">
+  <h1><a href="./" aria-label="Mortgage Calculator: back to the tools"><span aria-hidden="true">←</span>Mortgage Calculator</a></h1>
+  <span class="tool-actions"><button type="button" class="mort-reset">Reset</button><button type="button" popovertarget="how">How it works</button></span>
+</header>
+
+<main>
+    <div id="how" class="how flow" popover>
+      <p>Enter the price, the deposit, the interest rate and the term. The loan is the price less the deposit, plus any fees added to the loan. Loan to value is the loan as a share of the price.</p>
+      <p>A repayment mortgage is paid in equal monthly amounts that clear the loan by the end of the term. On an interest-only mortgage the monthly payment covers the interest alone, and the whole loan is still owed at the end.</p>
+      <p>An overpayment is added to every monthly payment and reduces the balance straight away, so the loan is cleared sooner and less interest is paid. The rate is taken as fixed for the whole term; in practice it will change when a deal ends.</p>
+      <p>Reset puts back the example figures. The figures are a guide, not advice. Everything stays in your browser.</p>
+      <button type="button" popovertarget="how" popovertargetaction="hide">Close</button>
+    </div>
+    <noscript><p>This tool requires JavaScript, which is turned off in this browser.</p></noscript>
+
+  <figure class="mort" hidden aria-label="Mortgage calculator">
+    <dl class="mort-figures">
+      <div><dt>Monthly payment</dt><dd data-out="payment"></dd></div>
+      <div><dt>Loan</dt><dd data-out="loan"></dd></div>
+      <div><dt>Total interest</dt><dd data-out="interest"></dd></div>
+      <div><dt>Total repaid</dt><dd data-out="total"></dd></div>
+    </dl>
+
+    <div class="mort-body">
+      <div class="mort-sheet">
+        <fieldset>
+          <legend>The property</legend>
+          <label class="mort-row"><span>House price</span><input data-key="price" data-kind="money" type="text" inputmode="decimal" autocomplete="off"></label>
+          <label class="mort-row"><span>Deposit</span><input data-key="deposit" data-kind="money" type="text" inputmode="decimal" autocomplete="off"></label>
+          <label class="mort-row"><span>Fees added to the loan</span><input data-key="fees" data-kind="money" type="text" inputmode="decimal" autocomplete="off"></label>
+        </fieldset>
+        <fieldset>
+          <legend>The mortgage</legend>
+          <label class="mort-row"><span>Interest rate</span><input data-key="rate" data-kind="pct" type="text" inputmode="decimal" autocomplete="off"></label>
+          <label class="mort-row"><span>Term in years</span><input data-key="term" data-kind="num" type="text" inputmode="decimal" autocomplete="off"></label>
+          <div class="mort-row mort-type"><span>Type</span><span class="mort-pick" role="group" aria-label="Type of mortgage"><button type="button" value="repay">Repayment</button><button type="button" value="interest">Interest only</button></span></div>
+          <label class="mort-row"><span>Overpayment a month</span><input data-key="over" data-kind="money" type="text" inputmode="decimal" autocomplete="off"></label>
+        </fieldset>
+        <p class="mort-notes" data-out="notes" aria-live="polite"></p>
+      </div>
+
+    </div>
+  </figure>
+</main>
+
+</body>
+</html>

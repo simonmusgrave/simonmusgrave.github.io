@@ -1,0 +1,70 @@
+/* Shared by the games, on top of ../tools/tool.css. */
+
+/* The games (all but Ballpark): what to do, a square stage drawn in SVG (100 units a side) or a board of buttons, the
+   result with "Next", and the record, all on one screen. */
+@layer blocks {
+  /* a drag never pulls the page down to refresh it, nor scrolls it */
+  html:has(.game, .ballpark), body:has(.game, .ballpark) { overscroll-behavior: none; }
+  .game {
+    display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; gap: clamp(0.75rem, 2.5 * var(--svh), 1.5rem);
+    padding-top: 0.25rem; text-align: center; font-variant-numeric: tabular-nums;
+    &[hidden] { display: none; }
+  }
+  .game-ask { color: var(--grey); }
+  .game-stage {
+    /* the drawing fills the room the row is given, and never sizes the row */
+    position: relative; min-height: 10rem; touch-action: none;
+    & svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; touch-action: none; user-select: none; -webkit-user-select: none; cursor: crosshair; }
+    & svg[data-done] { cursor: pointer; }
+    /* a shape's fill; its outline is painted over it (brush.js) */
+    & .shape { fill: light-dark(#efeff2, #1c1c20); }
+    & .ink { fill: var(--ink); }
+    & .accent { fill: var(--accent); }
+    & .soft { fill: var(--accent); fill-opacity: 0.22; }
+    & .stroke-ink { fill: none; stroke: var(--ink); stroke-width: 2px; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+    & .stroke-accent { fill: none; stroke: var(--accent); stroke-width: 2px; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
+    & .stroke-grey { fill: none; stroke: var(--grey); stroke-width: 1px; stroke-dasharray: 4 4; vector-effect: non-scaling-stroke; }
+    /* painted lines (brush.js): the body in the stroke's colour, with dry
+       streaks of the background showing through */
+    & .paint .streak { fill: var(--bg); fill-opacity: 0.55; }
+    & .rule { fill: light-dark(#c9c9cf, #3a3a41); }
+    & text { fill: var(--grey); }
+    & text.label { fill: var(--ink); font-weight: 500; }
+    & text.label.accent { fill: var(--accent); }
+  }
+  /* what the round reveals (the answer in ink, yours in the accent)
+     fades in; the shape and the stage never change */
+  /* A board of buttons (Twenty-Four, Sequence): it takes the room the row
+     gives it, and what's inside sizes itself to that room (cqw, cqh). Its
+     tiles are painted blobs (brush.js) behind their text. */
+  .game-board { position: relative; min-height: 12rem; container-type: size; display: grid; place-items: center; }
+  .blob {
+    position: relative; display: grid; place-items: center; touch-action: manipulation; user-select: none; -webkit-user-select: none;
+    & svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+    & .paint { fill: light-dark(#e6e6ea, #222227); }
+    & .paint .streak { fill: var(--bg); fill-opacity: 0.55; }
+    & > span { position: relative; }
+    &[data-on] .paint { fill: var(--accent); }
+    &[data-on] { color: #fff; }
+  }
+  .game-stage .reveal { animation: game-in 0.3s ease both; }
+  @keyframes game-in { from { opacity: 0; } }
+  /* the result: the grade in the accent, the detail in grey under it, and
+     "Next"; it fades in, and holds its height so nothing moves */
+  .game-after {
+    display: grid; justify-items: center; align-content: start; gap: 0.35rem; min-height: 6.25rem;
+    & .game-next { margin-top: 0.5rem; padding: 0.3rem 0.8rem; border: var(--rule); background: var(--bg); color: var(--ink); }
+    &:not([data-done]) > * { visibility: hidden; }
+    &[data-done] > * { animation: game-in 0.4s ease both; }
+  }
+  .game-grade { color: var(--accent); font-size: 16px; font-weight: 500; letter-spacing: -0.02em; }
+  .game-detail { color: var(--grey); }
+  .game-record {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem clamp(1rem, 4vw, 2rem); margin: 0;
+    & > div { display: flex; gap: 0.5rem; }
+    & dt { color: var(--grey); }
+    & dd { margin: 0; }
+  }
+  .tool :is(.game-after, .ballpark-after, .tf-actions) button:enabled:active, .tool .tf-ops button:not([data-on]):active { color: var(--accent); }
+  @media (hover: hover) { .tool :is(.game-after, .ballpark-after, .tf-actions) button:enabled:hover, .tool .tf-ops button:not([data-on]):hover { color: var(--accent); } }
+}

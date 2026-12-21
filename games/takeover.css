@@ -1,0 +1,74 @@
+/* takeover: loaded after style.css and tool.css, joining their layers */
+@layer blocks {
+  /* An 8-bit game under a vaporwave sky, unlike the rest of the site: a
+     dark purple night whatever the theme, a glowing horizon above a
+     floating, see-through grid floor, glowing text in a
+     monospace face, and hard-edged bevelled tiles. */
+  html:has(.takeover) {
+    color-scheme: dark;
+    --ink: #f6e8ff; --grey: #c3a6e8; --line: #3b2466; --accent: #ff6ac1; --bg: #1b0f33;
+    --neon-pink: #ff6ac1; --neon-ice: #7fe6ff;
+    --pixel: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    /* the horizon sits a little above the far edge of the floor (28svh),
+       so the floor seems to float over the sky */
+    --horizon: 36svh;
+    background: linear-gradient(#0d0618 0%, #1b0f33 45%, #3a1458 78%, #6a1f6e 100%) fixed;
+  }
+  body.tool:has(.takeover) {
+    background: none;
+    /* the floor: a plain grid running away into the distance, with a
+       glowing far edge of its own below the horizon, so it seems to
+       float; the sky shows between its lines */
+    &::after {
+      content: ""; position: fixed; z-index: -1; left: 0; right: 0; bottom: 0; height: 28svh;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 30' preserveAspectRatio='none'%3E%3Cpath d='M-22.00 0L-334.00 30M-19.00 0L-318.00 30M-16.00 0L-302.00 30M-13.00 0L-286.00 30M-10.00 0L-270.00 30M-7.00 0L-254.00 30M-4.00 0L-238.00 30M-1.00 0L-222.00 30M2.00 0L-206.00 30M5.00 0L-190.00 30M8.00 0L-174.00 30M11.00 0L-158.00 30M14.00 0L-142.00 30M17.00 0L-126.00 30M20.00 0L-110.00 30M23.00 0L-94.00 30M26.00 0L-78.00 30M29.00 0L-62.00 30M32.00 0L-46.00 30M35.00 0L-30.00 30M38.00 0L-14.00 30M41.00 0L2.00 30M44.00 0L18.00 30M47.00 0L34.00 30M50.00 0L50.00 30M53.00 0L66.00 30M56.00 0L82.00 30M59.00 0L98.00 30M62.00 0L114.00 30M65.00 0L130.00 30M68.00 0L146.00 30M71.00 0L162.00 30M74.00 0L178.00 30M77.00 0L194.00 30M80.00 0L210.00 30M83.00 0L226.00 30M86.00 0L242.00 30M89.00 0L258.00 30M92.00 0L274.00 30M95.00 0L290.00 30M98.00 0L306.00 30M101.00 0L322.00 30M104.00 0L338.00 30M107.00 0L354.00 30M110.00 0L370.00 30M113.00 0L386.00 30M116.00 0L402.00 30M119.00 0L418.00 30M122.00 0L434.00 30M-400 0.71H500M-400 2.47H500M-400 5.13H500M-400 8.62H500M-400 12.87H500M-400 17.87H500M-400 23.59H500M-400 30.00H500' fill='none' stroke='%23ff6ac1' stroke-opacity='.75' stroke-width='1.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+      border-top: 2px solid var(--neon-pink); box-shadow: 0 -2px 18px rgb(255 106 193 / 0.6);
+    }
+  }
+  /* the horizon: a faint glowing line across the sky, above the floor */
+  html:has(.game.takeover)::before {
+    display: block; content: ""; position: fixed; z-index: -1; left: 0; right: 0; bottom: var(--horizon); height: 1px;
+    background: rgb(255 154 90 / 0.75);
+    box-shadow: 0 0 12px 2px rgb(255 106 193 / 0.4);
+  }
+  .takeover {
+    & :is(.game-ask, .game-grade, .game-detail, .game-record, .game-next) { font-family: var(--pixel); text-transform: uppercase; letter-spacing: 0.06em; }
+    & .game-ask { color: var(--neon-ice); text-shadow: 0 0 8px rgb(127 230 255 / 0.7); }
+    & .game-grade { color: var(--neon-pink); text-shadow: 0 0 4px #12081f, 0 0 12px rgb(255 106 193 / 0.8); }
+    /* a dark halo keeps the text clear of the grid behind it */
+    & :is(.game-detail, .game-record) { color: var(--ink); text-shadow: 0 0 4px #12081f, 0 0 10px #12081f, 0 0 16px #12081f; }
+    & .game-next { border: 2px solid var(--neon-pink); border-radius: 0; background: #1b0f33; box-shadow: 0 0 12px rgb(255 106 193 / 0.5); }
+  }
+  /* the board leaves room for the corner names above and below it */
+  .takeover .game-stage {
+    & svg { inset: 1.5rem 0; height: calc(100% - 3rem); cursor: default; shape-rendering: crispEdges; }
+    & svg[data-done] { cursor: pointer; }
+  }
+  .takeover .lit { fill: #fff; fill-opacity: 0.32; }
+  .takeover .shade { fill: #000; fill-opacity: 0.3; }
+  /* a neon line round each side's territory: yours ice blue and solid, the
+     computer's pink and broken */
+  .takeover .edge { fill: none; stroke-width: 3px; vector-effect: non-scaling-stroke; stroke-linecap: square; }
+  .takeover .edge.you { stroke: var(--neon-ice); filter: drop-shadow(0 0 1.2px var(--neon-ice)); }
+  .takeover .edge.cpu { stroke: var(--neon-pink); stroke-dasharray: 6 6; filter: drop-shadow(0 0 1.2px var(--neon-pink)); }
+  .takeover .corner { font-family: var(--pixel); font-size: 3.2px; letter-spacing: 0.2px; }
+  .takeover .corner.you { fill: var(--neon-ice); }
+  .takeover .corner.cpu { fill: var(--neon-pink); }
+
+  /* The seven colours, numbered, wait where the result will be, so nothing
+     moves; the ones that can't be chosen fade back. */
+  .takeover .game-after { position: relative; }
+  .takeover-pick {
+    position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: center; gap: 0.4rem;
+    .takeover .game-after:not([data-done]) > & { visibility: visible; }
+    .takeover .game-after[data-done] > & { display: none; }
+  }
+  .tool .takeover-paint {
+    width: clamp(2.4rem, 11vw, 3rem); aspect-ratio: 1; display: grid; place-items: center;
+    font-family: var(--pixel); font-weight: 700; font-size: 1.05rem; text-align: center;
+    box-shadow: inset 4px 4px 0 rgb(255 255 255 / 0.32), inset -4px -4px 0 rgb(0 0 0 / 0.3);
+    &:disabled { opacity: 0.18; cursor: default; }
+    &:enabled:active { box-shadow: inset -4px -4px 0 rgb(255 255 255 / 0.32), inset 4px 4px 0 rgb(0 0 0 / 0.3); }
+  }
+  @media (hover: hover) { .tool .takeover-paint:enabled:hover { outline: 3px solid var(--neon-ice); outline-offset: 2px; box-shadow: inset 4px 4px 0 rgb(255 255 255 / 0.32), inset -4px -4px 0 rgb(0 0 0 / 0.3), 0 0 14px var(--neon-ice); } }
+}

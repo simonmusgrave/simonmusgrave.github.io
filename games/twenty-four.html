@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Twenty-Four · Simon Musgrave</title>
+  <meta name="description" content="Make 24 from four numbers with addition, subtraction, multiplication and division.">
+  <link rel="icon" href="../favicon.ico">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../tools/tool.css">
+  <link rel="stylesheet" href="game.css">
+  <link rel="stylesheet" href="twenty-four.css">
+  <script>try { document.documentElement.dataset.theme = localStorage.theme || "" } catch {}</script>
+  <script src="../script.js" defer></script>
+  <script src="brush.js" defer></script>
+  <script src="twenty-four.js" defer></script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5VM2JMB6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+</head>
+<body class="tool">
+<header class="tool-head">
+  <h1><a href="./" aria-label="Twenty-Four: back to the games"><span aria-hidden="true">←</span>Twenty-Four</a></h1>
+  <span class="tool-actions"><button type="button" class="game-reset">Reset</button><button type="button" popovertarget="how">How it works</button></span>
+</header>
+
+<main>
+    <div id="how" class="how flow" popover>
+      <p>Each round deals four numbers. Tap one, then an operation, then another: the two become their result. Keep going until one number is left, and make it 24. Every number must be used once.</p>
+      <p>Undo takes back the last step. Skip ends the round and shows one way to make it; every deal has at least one.</p>
+      <p>Your record, with your average and best times, stays in this browser only. Reset clears it.</p>
+      <button type="button" popovertarget="how" popovertargetaction="hide">Close</button>
+    </div>
+    <noscript><p>This game requires JavaScript, which is turned off in this browser.</p></noscript>
+
+  <figure class="game twenty-four" hidden>
+    <p class="game-ask" aria-live="polite">Make 24 using all four numbers.</p>
+    <div class="game-board"><div class="tf-board">
+      <div class="tf-tiles"></div>
+      <div class="tf-ops"><button type="button" data-op="+" aria-label="Add">+</button><button type="button" data-op="−" aria-label="Subtract">−</button><button type="button" data-op="×" aria-label="Multiply">×</button><button type="button" data-op="÷" aria-label="Divide">÷</button></div>
+      <div class="tf-actions"><button type="button" class="tf-undo">Undo</button><button type="button" class="tf-skip">Skip</button></div>
+    </div></div>
+    <div class="game-after">
+      <p class="game-grade" aria-live="polite"></p>
+      <p class="game-detail"></p>
+      <button type="button" class="game-next">Next</button>
+    </div>
+    <dl class="game-record">
+      <div><dt>Solved</dt><dd data-stat="solved">0</dd></div>
+      <div><dt>Skipped</dt><dd data-stat="skipped">0</dd></div>
+      <div><dt>Average</dt><dd data-stat="average">-</dd></div>
+      <div><dt>Best</dt><dd data-stat="best">-</dd></div>
+    </dl>
+  </figure>
+</main>
+</body>
+</html>

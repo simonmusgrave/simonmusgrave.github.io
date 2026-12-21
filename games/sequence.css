@@ -1,0 +1,12 @@
+/* sequence: loaded after style.css and tool.css, joining their layers */
+@layer blocks {
+  /* nine painted squares in a square, as large as the room allows */
+  .sq-board {
+    --side: min(100cqw, 100cqh, 24rem);
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(var(--side) * 0.05);
+    width: var(--side); height: var(--side);
+    &[data-busy] .sq-tile, &[data-done] .sq-tile { cursor: default; }
+  }
+  /* the square that should have been tapped shows in ink */
+  .sq-tile[data-answer] .paint { fill: var(--ink); }
+}

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Colours for Data · Simon Musgrave</title>
+  <meta name="description" content="Build an even colour scale for a chart in hue, chroma and lightness, with a 3D view of the colours a screen can show.">
+  <link rel="icon" href="../favicon.ico">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="tool.css">
+  <link rel="stylesheet" href="colours-for-data.css">
+  <script>try { document.documentElement.dataset.theme = localStorage.theme || "" } catch {}</script>
+  <script src="../script.js" defer></script>
+  <script src="colours-for-data.js" defer></script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5VM2JMB6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+</head>
+<body class="tool">
+<header class="tool-head">
+  <h1><a href="./" aria-label="Colours for Data: back to the tools"><span aria-hidden="true">←</span>Colours for Data</a></h1>
+  <span class="tool-actions"><button type="button" popovertarget="solid">3D view</button><button type="button" popovertarget="how">How it works</button></span>
+</header>
+
+<main>
+    <div id="how" class="how flow" popover>
+      <p>The picker works in HCL, which describes every colour with three numbers. Hue is the colour itself, measured in degrees round a circle: reds sit around 40, yellows around 100, greens around 140 and blues near 300. Chroma is how vivid the colour is, from grey at 0 up to the strongest colour a screen can make. Lightness runs from black at 0 to white at 100.</p>
+      <p>The 3D view, shown with the button at the top, draws every colour a screen can display. Lightness runs up the middle, chroma is the distance out from the middle, and hue is the direction. Point at one of the three sliders to see where that measure sits, and drag the drawing to turn it. Hold one measure with its slider, then drag the two handles on the square to set the ends of the scale.</p>
+      <p>Parts of the square are chequered. Those combinations fall outside sRGB, the standard colour space every screen can show and the one hex codes are written in. If a step in the scale lands there, the picker uses the nearest sRGB colour and marks it as clipped, which can make the scale look uneven. Move the handles until the whole line sits on solid colour.</p>
+      <button type="button" popovertarget="how" popovertargetaction="hide">Close</button>
+    </div>
+    <noscript><p>This tool requires JavaScript, which is turned off in this browser.</p></noscript>
+
+  <figure class="picker" hidden>
+    <div class="picker-solid" id="solid" popover>
+      <button type="button" class="picker-solid-close" popovertarget="solid" popovertargetaction="hide">Close</button>
+      <div class="picker-view">
+        <canvas tabindex="0" role="img" aria-label="Every colour a screen can show, drawn in 3D as a cloud of dots. Lightness runs up the middle, chroma outwards and hue round the edge. Use the arrow keys to turn and tilt it."></canvas>
+        <span class="picker-view-hint" aria-hidden="true">Drag to turn it</span>
+      </div>
+    </div>
+
+    <div class="picker-work">
+      <div class="picker-controls">
+        <div class="picker-holds">
+          <label class="picker-hold" data-dim="h" for="picker-h"><b>Hue</b><output for="picker-h"></output><input type="range" id="picker-h"></label>
+          <label class="picker-hold" data-dim="c" for="picker-c"><b>Chroma</b><output for="picker-c"></output><input type="range" id="picker-c"></label>
+          <label class="picker-hold" data-dim="l" for="picker-l"><b>Lightness</b><output for="picker-l"></output><input type="range" id="picker-l"></label>
+        </div>
+        <div class="picker-count" role="group" aria-label="Number of colours">
+          <button type="button" data-step="-1" aria-label="One colour fewer">−</button>
+          <output aria-live="polite"></output>
+          <button type="button" data-step="1" aria-label="One colour more">+</button>
+        </div>
+      </div>
+
+      <div class="picker-square">
+        <div class="picker-y" aria-hidden="true"></div>
+        <div class="picker-plane" tabindex="0" aria-label="Colour square. Where hue runs across it, the left and right arrow keys turn the hue circle.">
+          <canvas width="180" height="180" aria-hidden="true"></canvas>
+          <div class="picker-ticks" aria-hidden="true"></div>
+          <svg class="picker-line" aria-hidden="true">
+            <defs>
+              <linearGradient id="picker-thread" gradientUnits="userSpaceOnUse"></linearGradient>
+              <filter id="picker-thread-shadow" filterUnits="userSpaceOnUse" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="1" stdDeviation="1.2" flood-color="#000" flood-opacity="0.45"/></filter>
+              <filter id="picker-thread-glow" filterUnits="userSpaceOnUse" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="5"/></filter>
+            </defs>
+            <line class="glow" filter="url(#picker-thread-glow)"></line><line filter="url(#picker-thread-shadow)"></line>
+          </svg>
+          <div class="picker-dots"></div>
+          <button type="button" data-end="from" aria-label="Start colour. Move it with the arrow keys."></button>
+          <button type="button" data-end="to" aria-label="End colour. Move it with the arrow keys."></button>
+        </div>
+        <div class="picker-x" aria-hidden="true"></div>
+      </div>
+
+      <div class="picker-strip" aria-label="Your scale"></div>
+    </div>
+
+
+  </figure>
+  </main>
+
+</body>
+</html>

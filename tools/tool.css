@@ -1,0 +1,140 @@
+/* Every tool page, and every game (../games/, which adds game.css): style.css (the site's look, in the "site" layer), then
+   this file, then the tool's own CSS and script. The layers below come after
+   "site", so the tools' rules win over the plain page styles. */
+@layer reset, tokens, base, blocks, print;
+
+@layer reset {
+  .tool main *, .tool main *::before, .tool main *::after { box-sizing: border-box; margin: 0; }
+  .tool main :is(ul, ol) { padding: 0; list-style: none; color: inherit; }
+  .tool main :is(img, svg) { display: block; max-width: 100%; height: auto; }
+  .tool :is(input, button, textarea, select) { font: inherit; }
+}
+
+/* what the tools were built with, set to the site's one 14px size */
+@layer tokens {
+  :root {
+    --bg: light-dark(#fafafa, #0c0c0e);
+    --muted: var(--grey);
+    --focus: var(--accent);
+    --on-accent: #fff;
+    --rule: 1px solid var(--line);
+    --svh: 1svh;
+    --text-s: 14px;
+    --fit-text: 14px;
+    --fit-gap: clamp(0.625rem, 2.6 * var(--svh), 1.75rem);
+    --gutter: 1.25rem;
+    --measure: 38rem;
+    --space-s: 1rem;
+    --space-m: clamp(1.5rem, 1.1rem + 1.8vw, 3rem);
+    --space-l: clamp(3rem, 2rem + 5vw, 8rem);
+  }
+}
+
+@layer base {
+  .tool main button { padding: 0; border: 0; background: none; color: inherit; text-align: inherit; cursor: pointer; }
+  .tool main button:active { color: var(--accent); }
+  @media (hover: hover) { .tool main button:hover { color: var(--accent); } }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+  .tool table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .tool :is(th, td) { padding: 0.55em 0; border-bottom: var(--rule); text-align: left; font-weight: 400; }
+  .tool :is(td, thead th:not(:first-child)) { text-align: right; }
+  .tool thead th { color: var(--muted); }
+}
+
+@layer blocks {
+  /* one screen: the header, the tool's name, the tool in all the room
+     that's left, and a slim foot. Wider than the reading column, as the
+     tools lay themselves out by the screen's width */
+  body.tool {
+    display: flex; flex-direction: column;
+    /* half a rem short of the screen, so rounding can't bring up a
+       scrollbar */
+    max-width: 90rem; height: calc(100 * var(--svh) - 0.5rem); min-height: 18rem;
+    padding-block: 2rem 0.75rem;
+    & > main { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+    & > main > figure { flex: 1; min-height: 0; }
+  }
+  /* The header: the tool's name where the site's name goes, with a back
+     arrow, both one link to the list of tools or games, and the tool's options
+     where "FP&A" goes, in its grey. The name and the options each stay on
+     one line; where both don't fit, the options drop below the name. */
+  .tool-head {
+    flex-wrap: wrap; gap: 0.5rem 1.25rem;
+    & h1 { white-space: nowrap; }
+    & .tool-actions { white-space: nowrap; }
+    & .tool-actions, & .tool-views { display: flex; gap: 1.25rem; }
+    .tool & button[aria-pressed="true"] { color: var(--ink); }
+  }
+  /* the buttons these blocks recolour (the header's options, Close in the
+     pop-ups, and the settings under the bridge and the hours table) still
+     take the accent when pointed at or pressed */
+  .tool :is(.tool-head, .how, .picker-solid, .bridge-settings) button:active { color: var(--accent); }
+  @media (hover: hover) { .tool :is(.tool-head, .how, .picker-solid, .bridge-settings) button:hover { color: var(--accent); } }
+
+  /* the instructions open over the page, so they take no room on it */
+  .how {
+    margin: auto; width: min(100% - 2 * var(--gutter), var(--measure)); max-height: calc(100 * var(--svh) - 2rem);
+    padding: 2rem; border: var(--rule);
+    background: var(--bg); color: var(--ink);
+    & > * + * { margin-top: 1em; }
+    &::backdrop { background: rgb(0 0 0 / 0.4); }
+    & button { color: var(--grey); }
+  }
+
+}
+
+@layer print {
+  @media print {
+    body.tool { height: auto; }
+    .tool-head button { display: none; }
+  }
+}
+
+/* shared by the bridge chart maker and the hours model */
+@property --more { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@keyframes more { 0%, 90% { --more: 2.5rem; } 100% { --more: 0px; } }
+@layer blocks {
+  /* A panel that can scroll by itself where a screen is too small, though
+     the layouts are made so it needn't. It never shows a scrollbar, so a
+     stray pixel of rounding can't bring one up. */
+  .bridge-scroll, .model-scroller, .model-scroll, .picker-controls { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
+  .bridge-scroll, .model-scroller { min-height: 0; overflow-y: auto;
+    overscroll-behavior: contain;
+    /* there's no scrollbar, so the lower edge fades while there's more below;
+       where everything fits, nothing shows */
+    @supports (animation-timeline: scroll(self)) {
+      mask-image: linear-gradient(#000 calc(100% - var(--more)), transparent);
+      animation: more linear; animation-timeline: scroll(self);
+    }
+  }
+  /* The settings under the ledger, all on one line (wrapping only when
+     there's no room): each a small name and its control, then the
+     download menu and the copy button at the far end. Every control is
+     the same height. A choice is a pair of buttons in one box, the chosen
+     one on a grey ground in ink. */
+  .bridge > .bridge-settings { grid-area: settings; }
+  .bridge-settings {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.25rem;
+    padding-top: 0.85rem; border-top: var(--rule);
+  }
+  .bridge-set {
+    display: flex; align-items: center; gap: 0.6rem;
+    & input {
+      width: 4.5rem; padding: 0.3rem 0.5rem; border: var(--rule); background: var(--bg);
+      &:focus-visible { border-color: var(--focus); }
+    }
+  }
+  .bridge-name { color: var(--muted); }
+  .bridge-pick {
+    display: flex; border: var(--rule);
+    & button {
+      padding: 0.3rem 0.65rem; color: var(--muted);
+      &[aria-pressed="true"] { background: var(--slot); color: var(--ink); font-weight: 500; }
+      &:focus-visible { outline-offset: -2px; }
+    }
+  }
+  .bridge-out {
+    display: flex; gap: 0.5rem; margin-left: auto;
+    & > button, & .bridge-menu-button { padding: 0.3rem 0.8rem; border: var(--rule); background: var(--bg); color: var(--ink); }
+  }
+}

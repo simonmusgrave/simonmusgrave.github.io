@@ -1,0 +1,150 @@
+/* bridge-chart-maker: loaded after style.css and tool.css, joining their layers */
+@layer blocks {
+  /* The bridge chart maker (bridge-chart-maker.js). Hidden
+     until the script runs. The chart, then the figures as a plain ledger
+     like an ordinary table (start, the changes, a bold closing line),
+     then a line or two of small settings. */
+  .bridge {
+    container: bridge / inline-size;
+    /* blue for changes that help the total, orange for ones that hurt, a
+       near-ink grey for totals and a pale grey for anything not explained */
+    --good: light-dark(#276ed2, #70a6f5);
+    --bad: light-dark(#d54d1d, #f28c5c);
+    --total: light-dark(#34353c, #d6d7dd);
+    --gap: light-dark(#b6b7bc, #4c4d51);
+    --slot: light-dark(#efeff2, #17171a);
+    /* phones and narrow screens: chart, figures, settings, one above the
+       other; from 56rem, or on their side, the chart to the left of both */
+    display: grid; gap: var(--fit-gap) var(--space-m);
+    /* the figures take the room they need, so they don't scroll; the chart
+       fills what's left */
+    grid-template: "chart" minmax(5rem, 1fr) "rows" minmax(0, max-content) "settings" auto / minmax(0, 1fr);
+    &:has(.bridge-check:not(:empty)) { grid-template-rows: minmax(5rem, 1fr) minmax(0, max-content) auto auto; grid-template-areas: "chart" "rows" "check" "settings"; }
+    @media (width >= 56rem), (width >= 40rem) and (height < 48rem) {
+      grid-template: "chart rows" minmax(0, 1fr) "chart settings" auto / minmax(0, 1.5fr) minmax(0, 1fr);
+      &:has(.bridge-check:not(:empty)) { grid-template-rows: minmax(0, 1fr) auto; grid-template-areas: "chart rows" "check settings"; }
+    }
+    font-size: var(--text-s);
+    &[hidden] { display: none; }
+    /* the fields look like the text around them; the row shows focus */
+    & input {
+      min-width: 0; padding: 0; border: 0; border-radius: 0; background: none;
+      font: inherit; color: var(--ink);
+      &::placeholder { color: var(--muted); opacity: 1; }
+      &:focus { outline: none; }
+    }
+  }
+
+  /* the chart is drawn by the script at the width it's given; the colours
+     come from here, so they follow the theme */
+  .bridge-scroll { grid-area: rows; }
+  .bridge-chart {
+    grid-area: chart; min-height: 0; overflow: hidden;
+    & svg { display: block; overflow: visible; } /* drawn at its own size, never stretched */
+    & .total { fill: var(--total); }
+    & .good { fill: var(--good); }
+    & .bad { fill: var(--bad); }
+    & .gap { fill: var(--gap); }
+    & .ink { fill: var(--ink); }
+    & .muted { fill: var(--muted); }
+    & line.axis { stroke: var(--ink); }
+    & rect.link { fill: var(--gap); }
+  }
+  .bridge-check { grid-area: check; color: var(--bad); &:empty { display: none; } }
+
+  /* the ledger: a grip to drag by, the label, the figure and a remove
+     button, ruled like a table. The opening and closing lines are in bold,
+     each set off from the changes by a dark rule. Plus figures are blue
+     and minus ones orange, as in the chart. */
+  .bridge-sheet {
+    position: relative; font-variant-numeric: tabular-nums;
+    &:has([data-dragging]) { user-select: none; -webkit-user-select: none; cursor: grabbing; }
+  }
+  /* (the extra class beats the general list styles) */
+  .bridge .bridge-rows { display: grid; gap: 0; padding: 0; list-style: none; }
+  .bridge-row {
+    display: grid; grid-template-columns: 1.25rem minmax(0, 1fr) 6rem 1.25rem; column-gap: 0.5rem; align-items: center;
+    border-bottom: var(--rule);
+    & input { padding-block: 0.55em; }
+    & .bridge-amount { text-align: right; }
+    &:focus-within { background: var(--slot); box-shadow: inset 0 -2px var(--focus); }
+    &[data-row="change"] {
+      & .bridge-amount[data-sign="+"] { color: var(--good); }
+      & .bridge-amount[data-sign="-"] { color: var(--bad); }
+    }
+    &[data-row="start"], &[data-row="end"] { position: relative; & input { font-weight: 600; } }
+    &[data-row="start"] { border-bottom: 1px solid var(--ink); }
+    &[data-row="end"] { margin-top: -1px; border-top: 1px solid var(--ink); border-bottom: 0; }
+    &[data-dragging] { opacity: 0.35; }
+  }
+  /* Phones (under 40rem): the chart and the figures take turns ("Chart"
+     and "Figures" by the tool's name), so the chart keeps its size and
+     nothing scrolls. The settings go with the chart. */
+  @media (width >= 40rem) { .tool-head .tool-views { display: none; } }
+  @media (width < 40rem) {
+    .bridge, .bridge:has(.bridge-check:not(:empty)) {
+      grid-template: "chart" minmax(0, 1fr) "check" auto "settings" auto / minmax(0, 1fr);
+      &:not([data-view="figures"]) .bridge-scroll { display: none; }
+      &[data-view="figures"] {
+        grid-template: "rows" minmax(0, 1fr) "check" auto / minmax(0, 1fr);
+        & :is(.bridge-chart, .bridge-settings) { display: none; }
+      }
+    }
+  }
+  /* short screens: closer rows, so the figures fit without scrolling */
+  @media (height < 46rem) { .bridge .bridge-row input { padding-block: 0.3em; } }
+  /* while dragging: a lifted copy of the row under the pointer, and a line
+     where it will land */
+  .bridge-ghost {
+    position: absolute; z-index: 3; pointer-events: none;
+    background: var(--bg); border-bottom: 0;
+    box-shadow: 0 0 0 1px var(--line), 0 8px 24px rgb(0 0 0 / 0.16);
+  }
+  .bridge-mark {
+    position: absolute; z-index: 4; left: 0; right: 0; height: 2px; margin-top: -1px; /* over the lifted copy */
+    background: var(--focus); pointer-events: none;
+  }
+  /* the empty line before the total: grey, with a plus where the grip goes */
+  .bridge-new {
+    width: 100%; color: var(--muted); text-align: left;
+    & > span { padding-block: 0.55em; }
+    & > :first-child { display: grid; place-items: center; align-self: stretch; padding: 0; }
+    & > :last-child { grid-column: 2 / -1; }
+    &[hidden] { display: none; }
+  }
+  /* the grip, the cross and the plus are drawn, not typed, so each sits
+     dead centre in its row; a glyph rides where the font puts it */
+  .bridge-grip, .bridge-remove { display: grid; place-items: center; align-self: stretch; color: var(--muted); }
+  .bridge-remove svg, .bridge-new svg { width: 9px; height: 9px; fill: none; stroke: currentColor; stroke-width: 1.4; }
+  .bridge-grip {
+    cursor: grab; touch-action: none;
+    &:active { cursor: grabbing; }
+    & svg { width: 8px; height: 13px; fill: currentColor; }
+  }
+  /* with a mouse, remove only shows on the row being pointed at or edited */
+  @media (hover: hover) {
+    .bridge-row:not(:hover, :focus-within) .bridge-remove { opacity: 0; }
+  }
+
+  /* the download menu: a button with a small chevron, and the formats in
+     a box that opens above it, as it sits near the foot of the screen */
+  .bridge-menu { position: relative; }
+  .bridge-menu-button {
+    display: flex; align-items: center; gap: 0.5rem;
+    & svg { width: 9px; height: 6px; fill: none; stroke: currentColor; stroke-width: 1.4; }
+    &[aria-expanded="true"] { background: var(--slot); }
+  }
+  .bridge-menu-list {
+    position: absolute; z-index: 5; bottom: calc(100% + 4px); left: 0; min-width: 100%;
+    display: grid; padding-block: 4px; border: var(--rule); background: var(--bg);
+    box-shadow: 0 -4px 24px rgb(0 0 0 / 0.12);
+    &[hidden] { display: none; }
+    & button {
+      padding: 0.35rem 0.8rem; text-align: left; color: var(--ink);
+      &:hover, &:focus-visible { background: var(--slot); outline: none; }
+    }
+  }
+}
+@layer print { @media print {
+    .bridge { border: 0; padding: 0; print-color-adjust: exact; & > :not(.bridge-chart) { display: none; } }
+} }

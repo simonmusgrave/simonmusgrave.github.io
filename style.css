@@ -1,0 +1,100 @@
+@font-face {
+  font-family: Inter;
+  src: url(inter.woff2) format("woff2");
+  font-weight: 400 600;
+}
+
+/* how far the services list has slid open: declared, so that it can animate */
+@property --slide { syntax: "<length>"; inherits: false; initial-value: 0px; }
+
+/* everything in one layer, so the tool pages' own layers (tools/tool.css)
+   can build on it */
+@layer site {
+  :root {
+    color-scheme: light dark;
+    --ink: light-dark(#0e0e10, #f2f2f4);
+    --grey: light-dark(#6b6b73, #9a9aa3);
+    --line: light-dark(#e4e4e8, #26262b);
+    --accent: light-dark(#3300ff, #7d6fff);
+    /* no grey flash on a tap: the accent on a press shows it instead */
+    -webkit-tap-highlight-color: transparent;
+  }
+  :root[data-theme="light"] { color-scheme: light; }
+  :root[data-theme="dark"] { color-scheme: dark; }
+
+  /* one column, from the top of the page; the space above it grows from 2rem
+     on phones to 4rem on large screens */
+  body {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 340px; /* the longest service name on one line: narrower windows scroll sideways */
+    max-width: 34rem; /* the intro's first line, to "finance functions," */
+    margin: 0 auto;
+    padding: clamp(2rem, 6vw, 4rem) 1.25rem 1.25rem;
+    background: light-dark(#fafafa, #0c0c0e);
+    color: var(--ink);
+    font: 14px/1.6 Inter, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -webkit-text-size-adjust: 100%;
+  }
+  ::selection { background: var(--accent); color: #fff; }
+
+  /* text: 14px, with names and the email at 16px; in ink, with grey for detail and the accent on hover */
+  h1 { margin: 0; font-size: 1em; font-weight: 600; }
+  header a { font-weight: 600; text-decoration: none; }
+  header a span { margin-right: 0.4em; } /* the back arrow */
+  p { margin: 1em 0; }
+  hr { margin: 2em 0; border: 0; border-top: 1px solid var(--line); }
+  ul { margin: 1em 0 2em; padding-left: 0.75em; list-style: "- "; color: var(--grey); }
+  li { margin-bottom: 0.75em; }
+  strong { color: var(--ink); font-size: 16px; font-weight: 500; letter-spacing: -0.02em; } /* names on the Tools and Games lists, as the services */
+  a { color: inherit; text-decoration: underline 1px var(--grey); text-underline-offset: 0.18em; }
+  /* a press shows the accent too, so phones see what a pointer would */
+  a:active, li:active strong { color: var(--accent); text-decoration-color: currentColor; }
+  @media (hover: hover) { a:hover, li:hover strong { color: var(--accent); text-decoration-color: currentColor; } }
+
+  /* the services: a ruled list of headings, all closed at first and one open
+     at most, its plus a minus and its text on the line below. The space for
+     the text is as tall as the longest one (--text, from script.js), so the
+     list is the same height whichever is open: keep the texts to a similar
+     length. A click anywhere in the open one closes it */
+  .services { margin: 2em 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  /* the list has one height of its own, so that rounding in the two rows that
+     slide can't nudge the text below by a pixel (--closed, from script.js).
+     It grows in whole pixels, so the lines below move together: in fractions
+     each one rounds at its own moment, and they wobble as they settle */
+  .services { box-sizing: border-box; height: calc(var(--closed) + round(var(--slide), 1px)); }
+  .services:has([open]) { --slide: var(--text); }
+  .services li { margin: 0; border-bottom: 1px solid var(--line); }
+  .services summary { padding: 0.75em 0; color: var(--ink); list-style: none; cursor: pointer; }
+  .services summary::-webkit-details-marker { display: none; }
+  .services h2 { margin: 0; font-size: 16px; font-weight: 500; letter-spacing: -0.02em; }
+  .services h2::before { content: "+"; display: inline-block; width: 1.75rem; }
+  .services [open] h2::before { content: "\2212"; }
+  .services p { margin: 0; padding: 0 0 1.25em 1.75rem; }
+  .services [open]::details-content { height: var(--text, auto); }
+  .services [open] { cursor: pointer; }
+  .services details:active summary { color: var(--accent); }
+  @media (hover: hover) { .services details:hover summary { color: var(--accent); } }
+  /* one slides open as the other closes, where the browser can */
+  @media (prefers-reduced-motion: no-preference) {
+    .services details:not([open])::details-content { height: 0; }
+    .services details::details-content { overflow: clip; transition: height 0.26s cubic-bezier(0.22, 1, 0.36, 1), content-visibility 0.26s allow-discrete; }
+    @supports selector(::details-content) { .services { transition: --slide 0.26s cubic-bezier(0.22, 1, 0.36, 1); } }
+  }
+
+  /* with a mouse, the page is always as tall as with a service open (--tall,
+     from script.js), so that opening one never brings up a scrollbar and
+     shifts the page. Phones' scrollbars take no room, so they go without */
+  @media (hover: hover) and (pointer: fine) { body { min-height: var(--tall, 0); } }
+
+  #footer a { font-size: 16px; } /* the email, the same size as the service names */
+
+  img { display: block; margin: 2rem 0 0; width: auto; height: 5rem; }
+
+  /* the top of the column: name on the left, FP&A (light and dark) on the right */
+  header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1.5rem; }
+  button { padding: 0; border: 0; background: none; color: var(--grey); font: inherit; cursor: pointer; }
+  button:active { color: var(--accent); }
+  @media (hover: hover) { button:hover { color: var(--accent); } }
+}

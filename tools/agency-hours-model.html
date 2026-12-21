@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agency Hours Model · Simon Musgrave</title>
+  <meta name="description" content="Work out what an hour costs an agency to deliver, and test rates, utilisation and recovery against a target margin.">
+  <link rel="icon" href="../favicon.ico">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="tool.css">
+  <link rel="stylesheet" href="agency-hours-model.css">
+  <script>try { document.documentElement.dataset.theme = localStorage.theme || "" } catch {}</script>
+  <script src="../script.js" defer></script>
+  <script src="agency-hours-model.js" defer></script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5VM2JMB6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+</head>
+<body class="tool">
+<header class="tool-head">
+  <h1><a href="./" aria-label="Agency Hours Model: back to the tools"><span aria-hidden="true">←</span>Agency Hours Model</a></h1>
+  <span class="tool-actions"><span class="tool-views" role="group" aria-label="Show"><button type="button" value="inputs" aria-pressed="true">Inputs</button><button type="button" value="table" aria-pressed="false">Table</button></span><button type="button" popovertarget="how">How it works</button></span>
+</header>
+
+<main>
+    <div id="how" class="how flow" popover>
+      <p>Enter the monthly cost base, the number of chargeable staff, the contracted day, non-working days and the targets. The figures give the cost of an hour, the margin at your rate and the rate your target margin requires.</p>
+      <p>Utilisation is the share of available hours, after non-working days, that can be charged to clients. Recovery is the share of those chargeable hours that is actually invoiced and paid for. A year is taken as 260 weekdays.</p>
+      <p>The table shows the result for utilisation and recovery either side of your targets. Figures in blue meet the target margin and figures in orange fall short of it. Everything stays in your browser.</p>
+      <button type="button" popovertarget="how" popovertargetaction="hide">Close</button>
+    </div>
+    <noscript><p>This tool requires JavaScript, which is turned off in this browser.</p></noscript>
+
+  <figure class="model" hidden aria-label="Agency hours model">
+    <dl class="model-figures">
+      <div><dt>Recovered hours a month</dt><dd data-out="month"></dd></div>
+      <div><dt>Cost to deliver an hour</dt><dd data-out="cost-hour"></dd></div>
+      <div><dt data-out="rate-name">Margin</dt><dd data-out="margin"></dd></div>
+      <div><dt data-out="needed-name">Rate for target margin</dt><dd data-out="needed"></dd></div>
+      <div><dt>Profit a month</dt><dd data-out="profit"></dd></div>
+    </dl>
+
+    <div class="model-scroller">
+    <div class="model-sheet">
+      <fieldset>
+        <legend>Costs and team</legend>
+        <label class="model-row"><span>Cost base a month</span><input data-key="cost" data-kind="money" type="text" inputmode="decimal" autocomplete="off"></label>
+        <label class="model-row"><span>Chargeable staff</span><input data-key="staff" data-kind="num" type="text" inputmode="decimal" autocomplete="off"></label>
+        <label class="model-row"><span>Contracted hours a day</span><input data-key="hours" data-kind="num" type="text" inputmode="decimal" autocomplete="off"></label>
+        <label class="model-row"><span>Non-working days a year</span><input data-key="off" data-kind="num" type="text" inputmode="decimal" autocomplete="off"></label>
+      </fieldset>
+      <fieldset>
+        <legend>Rate and targets</legend>
+        <label class="model-row"><span>Target utilisation</span><input data-key="util" data-kind="pct" type="text" inputmode="decimal" autocomplete="off"></label>
+        <label class="model-row"><span>Target recovery</span><input data-key="rec" data-kind="pct" type="text" inputmode="decimal" autocomplete="off"></label>
+        <label class="model-row"><span>Charge-out rate an hour</span><input data-key="rate" data-kind="money" type="text" inputmode="decimal" autocomplete="off"></label>
+        <label class="model-row"><span>Target margin</span><input data-key="margin" data-kind="pct" type="text" inputmode="decimal" autocomplete="off"></label>
+      </fieldset>
+    </div>
+
+    <div class="model-sensitivity">
+      <div class="bridge-settings">
+        <div class="bridge-set">
+          <span class="bridge-name">Show</span>
+          <span class="bridge-pick" role="group" aria-label="Show in the table" data-choice="view"><button type="button" value="margin">Margin</button><button type="button" value="profit">Profit a month</button><button type="button" value="cost">Cost an hour</button></span>
+        </div>
+        <div class="bridge-out"><button type="button" class="model-reset">Reset to example</button></div>
+      </div>
+      <div class="model-scroll">
+        <table class="model-table">
+        </table>
+      </div>
+      <p class="model-levers" data-out="levers" aria-live="polite"></p>
+    </div>
+    </div>
+  </figure>
+  </main>
+
+</body>
+</html>

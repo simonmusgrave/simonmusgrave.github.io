@@ -1,0 +1,4 @@
+/* snake: loaded after style.css and tool.css, joining their layers */
+@layer blocks {
+  .snake .game-stage svg { cursor: default; }
+}

@@ -1,0 +1,280 @@
+/* colours-for-data: loaded after style.css and tool.css, joining their layers */
+@layer blocks {
+  /* Colours for Data (colours-for-data.js).
+     Hidden until the script runs. A 3D view of the colour solid, the sliders
+     that pick which measure to hold, the square, and twelve fixed colour
+     slots. Every part keeps its size whatever the settings. */
+  .picker {
+    --chequer: light-dark(#e4e4e8, #26262b);
+    --warn: light-dark(#b3400a, #ff9a5c);
+    --slot: light-dark(#efeff2, #17171a);
+    display: grid; gap: 1.25rem;
+    font-size: var(--text-s);
+    &[hidden] { display: none; }
+    & b { font-weight: 600; }
+  }
+
+  /* the drawing takes drags in every direction, so it doesn't scroll the
+     page; the hint fades once it has been used */
+  .picker-view {
+    position: relative;
+    min-height: 0; height: 100%;
+    /* fills whatever room it's given: the script fits the solid inside it */
+    & canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+    & canvas:active { cursor: grabbing; }
+  }
+  .picker-view-hint {
+    position: absolute; left: 0; top: 0; pointer-events: none;
+    font-size: 0.75rem; color: var(--muted); transition: opacity 0.4s;
+  }
+  .picker-view[data-used] .picker-view-hint { opacity: 0; }
+
+  /* The colour square, and the sliders with the colours beside them.
+     Phones (under 40rem): the square is as wide as the screen allows, and
+     the sliders and colours share whatever height is left below it. Wider:
+     two squares of one size, side by side.
+     --side is the square with its lightness label (1.25rem); --plane the
+     square alone. */
+  /* the 3D view opens over the page, like "How it works", so the layout
+     never changes; the drawing fills the box */
+  .picker-solid {
+    margin: auto; aspect-ratio: 11 / 9; width: min(100vw - 2.5rem, 44rem, (100 * var(--svh) - 2.5rem) * 11 / 9);
+    @media (width < 40rem) { aspect-ratio: 1; width: min(100vw - 2.5rem, 100 * var(--svh) - 2.5rem); }
+    padding: 1.25rem; border: var(--rule); background: var(--bg); color: var(--ink);
+    &:popover-open { display: grid; grid-template-rows: minmax(0, 1fr); }
+    &::backdrop { background: rgb(0 0 0 / 0.4); }
+  }
+  .picker-solid-close { position: absolute; top: 1.25rem; right: 1.25rem; z-index: 1; color: var(--grey); }
+  .picker {
+    --plane: calc(var(--side) - 1.25rem);
+    --strip-w: clamp(4.5rem, var(--plane) * 0.4, 11rem);
+    --controls-w: calc(var(--plane) - var(--strip-w) - 0.75rem);
+    grid-template: "work" minmax(0, 1fr) / minmax(0, 1fr);
+    /* phones measure from the room the tool really has (cqw, cqh): full
+       width, unless that leaves under 11rem for what's below */
+    @media (width < 40rem) and (height >= 26rem) {
+      container-type: size;
+      --side: max(10rem, min(100cqw, 100cqh - 12rem));
+    }
+    @media (width >= 40rem) {
+      --side: max(14rem, min(34rem, 100 * var(--svh) - 10.5rem, (100vw - 5.25rem) / 2));
+    }
+    /* phones on their side: the sliders' box scrolls */
+    @media (height < 26rem) {
+      --side: calc(100 * var(--svh) - 10.5rem);
+      grid-template: "work" minmax(0, 1fr) / minmax(0, 1fr);
+      & .picker-strip button { font-size: 0.5625rem; }
+      & .picker-controls { overflow-y: auto; }
+    }
+  }
+  .picker-work {
+    grid-area: work; display: grid; align-content: center; justify-content: center;
+    /* phones: the colour square across the top, the sliders and colours
+       under the square's own part (past its lightness label) */
+    @media (width < 40rem) and (height >= 26rem) {
+      --strip-w: clamp(8rem, var(--plane) * 0.4, 11rem);
+      width: max(var(--side), min(100cqw, 20rem)); height: 100cqh; margin-inline: auto;
+      align-content: stretch; row-gap: 1rem;
+      grid-template:
+        "square square square square" auto
+        ". controls . strip" minmax(0, 1fr)
+        / 1.25rem minmax(0, 1fr) 0.75rem var(--strip-w);
+      & .picker-square { width: var(--side); justify-self: center; }
+    }
+    @media (width >= 40rem), (height < 26rem) {
+      grid-template: "square . controls . strip" auto / var(--side) 2rem var(--controls-w) 0.75rem var(--strip-w);
+    }
+  }
+
+  /* the sliders sit in a box like the empty slots in the strip; on wide
+     screens it's as tall as the square and the strip (--plane-h, measured by
+     the script), with the count at the bottom */
+  .picker-controls {
+    grid-area: controls; display: grid; min-height: 0; overflow-y: auto; gap: 0.9rem; align-content: space-between;
+    grid-template-columns: minmax(0, 1fr); /* nothing inside can widen the box */
+    background: var(--slot); padding: 0.75rem;
+    @media (width >= 40rem), (height < 26rem) { align-self: start; height: var(--plane-h); }
+  }
+  /* One slider per measure. Only the held one can be moved; the other two
+     are greyed out, without a thumb, and show the range the scale covers.
+     Clicking a greyed one holds that measure instead. */
+  .picker-holds { display: grid; gap: 0.75rem; }
+  /* how many colours: a small square − and + either side of the count */
+  .picker-count {
+    display: flex; align-items: center; justify-content: space-between; gap: 0.25rem;
+    & button {
+      width: 1.75rem; height: 1.75rem; padding: 0; text-align: center; line-height: 1; font-size: 1rem;
+      border: var(--rule); background: var(--bg); color: var(--ink);
+      &:not(:disabled):is(:hover, :active) { background: var(--slot); color: var(--ink); }
+      &:disabled { opacity: 0.3; cursor: default; }
+    }
+    & output { min-width: 0; font-size: var(--text-s); white-space: nowrap; text-align: center; font-variant-numeric: tabular-nums; color: var(--muted); }
+  }
+  .picker-hold {
+    display: grid; grid-template-columns: 1fr auto; gap: 0.35rem; white-space: nowrap;
+    & b { color: var(--ink); font-weight: 500; }
+    & output { font-variant-numeric: tabular-nums; font-weight: 500; text-align: right; }
+    &[data-off] {
+      cursor: pointer; opacity: 0.45; filter: grayscale(1);
+      & b, & output { color: var(--muted); font-weight: 400; }
+      & input { pointer-events: none; }
+      & input::-webkit-slider-thumb { visibility: hidden; }
+      & input::-moz-range-thumb { visibility: hidden; }
+    }
+    &[data-off]:hover { opacity: 0.7; }
+    /* the track shows the held measure's own colours (--track, from the
+       script) and the thumb is filled with the colour it's on (--thumb) */
+    & input {
+      --thumb-size: 1.35rem; --track-h: 0.55rem;
+      grid-column: 1 / -1; width: 100%; height: var(--thumb-size); margin: 0;
+      appearance: none; -webkit-appearance: none; background: none; cursor: pointer;
+      &:focus-visible { outline-offset: 4px; }
+      &::-webkit-slider-runnable-track {
+        height: var(--track-h); border-radius: 999px; background: var(--track, var(--line));
+        box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08);
+      }
+      &::-moz-range-track {
+        height: var(--track-h); border-radius: 999px; background: var(--track, var(--line));
+        box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08);
+      }
+      &::-webkit-slider-thumb {
+        -webkit-appearance: none; appearance: none; box-sizing: border-box;
+        width: var(--thumb-size); height: var(--thumb-size); margin-top: calc((var(--track-h) - var(--thumb-size)) / 2);
+        border-radius: 50%; border: 3px solid #fff; background: var(--thumb, var(--ink));
+        box-shadow: 0 0 0 1px rgb(0 0 0 / 0.25), 0 2px 6px rgb(0 0 0 / 0.3);
+      }
+      &::-moz-range-thumb {
+        box-sizing: border-box; width: var(--thumb-size); height: var(--thumb-size);
+        border-radius: 50%; border: 3px solid #fff; background: var(--thumb, var(--ink));
+        box-shadow: 0 0 0 1px rgb(0 0 0 / 0.25), 0 2px 6px rgb(0 0 0 / 0.3);
+      }
+    }
+  }
+
+  /* the square */
+  .picker-square {
+    grid-area: square; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.4rem 0.5rem; align-content: start;
+    color: var(--muted); font-size: 0.75rem; line-height: 1; font-variant-numeric: tabular-nums;
+    & b { font-weight: 500; color: var(--ink); }
+  }
+  /* Three tracks: two equal outer ones and the name in the middle, so the
+     name stays centred on the axis whatever width the end number has (only
+     the top end is labelled, and with hue across it changes as the colours
+     turn). */
+  .picker-x, .picker-y { display: grid; white-space: nowrap; }
+  .picker-x {
+    grid-column: 2; grid-template-columns: 1fr auto 1fr;
+    & > :last-child { justify-self: end; }
+  }
+  /* An ordinary column that stretches to the square's height, top value at
+     the top. The name and the number are each turned on their side, so the
+     column is only one line wide: turning the whole column made browsers
+     size it before the square, so its labels wrapped or bunched up. */
+  .picker-y {
+    width: 1em; /* fixed, so the square never moves when the label changes */
+    grid-template-rows: 1fr auto 1fr; justify-items: center; min-height: 0;
+    & > * { writing-mode: vertical-rl; rotate: 180deg; }
+    & > :first-child { grid-row: 3; }
+    & b { grid-row: 2; }
+    & > :last-child { grid-row: 1; align-self: start; }
+  }
+  .picker-plane {
+    position: relative; aspect-ratio: 1; touch-action: none; user-select: none; -webkit-user-select: none;
+    background: repeating-conic-gradient(var(--chequer) 0 25%, var(--bg) 0 50%) 0 0 / 12px 12px;
+    box-shadow: inset 0 0 0 1px var(--line);
+    & canvas, & svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    & svg { overflow: visible; pointer-events: none; }
+    /* the scale as a thread that changes colour along its length on a soft
+       glow of the same colours, as in the drawing above; a soft shadow, like
+       the beads', keeps it showing against the square's own colours */
+    /* drawn in pixels (the script sizes the viewBox to the square), so the
+       colours run the full length of the line */
+    & line { stroke: url(#picker-thread); stroke-width: 3; stroke-linecap: round; }
+    & line.glow { stroke-width: 10; stroke-opacity: 0.55; } /* blurred into a soft halo */
+    & :is(.picker-dots span, [data-end]) { position: absolute; translate: -50% -50%; border-radius: 50%; }
+    /* with hue across, the colours can be dragged sideways round the circle */
+    /* the ruler measures against the square's own width */
+    container-type: inline-size;
+    &[data-pan] { cursor: ew-resize; }
+    &:not([data-pan]) .picker-ticks { visibility: hidden; }
+    &:focus-visible { outline-offset: 4px; }
+    /* the steps as softly lit beads, the same as in the drawing: the colour
+       (set by the script, also as the text colour) under a gentle fall of
+       light, with a light shadow and a faint glow of its own colour */
+    & :is(.picker-dots span, [data-end]) {
+      border: 0;
+      background-image: linear-gradient(rgb(255 255 255 / 0.22), rgb(255 255 255 / 0) 55%, rgb(0 0 0 / 0.1));
+      box-shadow: 0 1px 4px rgb(0 0 0 / 0.2), 0 0 10px rgb(from currentColor r g b / 0.5);
+    }
+    & .picker-dots span { width: 13px; height: 13px; pointer-events: none; }
+    & [data-end] {
+      width: 22px; height: 22px; cursor: grab; z-index: 1;
+      &:active { cursor: grabbing; }
+    }
+  }
+
+  /* A fine ruler along the bottom of the square: a short mark every 5°, a
+     longer one every 30° and the longest every 90°. It repeats from wherever
+     0° falls (--zero, set by the script) and slides as the colours turn.
+     Each mark is a dark line beside a light one, so it shows on any colour. */
+  .picker-ticks {
+    --mark: rgb(0 0 0 / 0.45) 0 1px, rgb(255 255 255 / 0.6) 1px 2px, transparent 2px;
+    position: absolute; inset: auto 0 0; height: 0.7rem; pointer-events: none;
+    background:
+      repeating-linear-gradient(to right, var(--mark) calc(100cqw / 4))   calc(var(--zero, 0) * 100cqw - 1px) 100% / 100% 0.7rem repeat-x,
+      repeating-linear-gradient(to right, var(--mark) calc(100cqw / 12))  calc(var(--zero, 0) * 100cqw - 1px) 100% / 100% 0.45rem repeat-x,
+      repeating-linear-gradient(to right, var(--mark) calc(100cqw / 72))  calc(var(--zero, 0) * 100cqw - 1px) 100% / 100% 0.25rem repeat-x;
+  }
+
+  /* twelve slots, always: unused ones stay as pale placeholders. On wide
+     screens the column is exactly as tall as the square; on phones it
+     fills its place in the grid. */
+  .picker-strip {
+    /* above the square, so the "outside sRGB" tag that reaches over it is
+       never covered by the beads or handles, in any browser */
+    position: relative; z-index: 2;
+    grid-area: strip; display: grid; gap: 2px;
+    grid-template-rows: repeat(12, minmax(0, 1fr)); min-height: 0;
+    /* the twelve slots are exactly as tall as the square (--plane-h, measured
+       by the script), whatever the height of the controls beside them */
+    @media (width >= 40rem), (height < 26rem) {
+      grid-template-rows: repeat(12, minmax(0, 1fr));
+      align-self: start;
+      height: var(--plane-h);
+    }
+    & button {
+      position: relative; padding: 0 0.6rem; text-align: left; font-size: 0.75rem; font-variant-numeric: tabular-nums; line-height: 1;
+      &:not(:disabled):is(:hover, :active) { color: inherit; opacity: 0.85; }
+      &:disabled { background: var(--slot); cursor: default; }
+      /* a clipped colour carries a small corner mark */
+      &[data-clipped] { background-image: linear-gradient(225deg, var(--warn) 0 7px, transparent 7px) !important; }
+      /* pointing at it says why, in a tag to its left like the handle tags */
+      /* the hover fade would make the tag see-through too, so it's skipped
+         here; the tag appearing is the feedback */
+      &[data-clipped]:is(:hover, :active) { opacity: 1; }
+      &[data-clipped]:is(:hover, :focus-visible)::after {
+        content: "Outside sRGB, nearest shown"; position: absolute; right: calc(100% + 6px); top: 50%; translate: 0 -50%;
+        z-index: 2; pointer-events: none; white-space: nowrap;
+        font-size: 0.6875rem; font-weight: 500; line-height: 1;
+        background: var(--ink); color: var(--bg); padding: 0.3rem 0.45rem; border-radius: 4px;
+      }
+    }
+  }
+
+  /* phones: where little height is left under the square, the twelve colours
+     go in two columns of six, and the sliders' spacing tightens */
+  @media (width < 40rem) and (height >= 26rem) {
+    /* the sliders spread over the height of their box */
+    .picker-controls { grid-template-rows: minmax(min-content, 1fr) auto; }
+    .picker-holds { align-content: space-around; }
+    @container (aspect-ratio > 56/100) {
+      .picker-strip { grid-template: repeat(6, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr)); grid-auto-flow: column; }
+      .picker-strip button { padding-inline: 0.35rem; }
+      .picker-controls { padding: 0.5rem 0.6rem; gap: 0.25rem; }
+      .picker-holds { gap: 0.25rem; }
+      .picker-hold { gap: 0.15rem; line-height: 1.2; }
+      .picker-count button { width: 1.5rem; height: 1.5rem; }
+    }
+  }
+}
+@layer print { @media print { .picker { display: none; } } }

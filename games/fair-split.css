@@ -1,0 +1,11 @@
+/* fair-split: loaded after style.css and tool.css, joining their layers */
+@layer blocks {
+  /* "Clear" and "Submit" wait where the result will be, so nothing moves */
+  .fair-split .game-after { position: relative; }
+  .fair-split-choose {
+    position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: center; gap: 0.5rem;
+    & button { padding: 0.3rem 0.8rem; border: var(--rule); background: var(--bg); color: var(--ink); }
+    .fair-split .game-after[data-drawn] > & { visibility: visible; }
+    .fair-split .game-after[data-done] > & { display: none; }
+  }
+}

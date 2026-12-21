@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bridge Chart Maker · Simon Musgrave</title>
+  <meta name="description" content="Draw a bridge from one figure to another, such as budget to actual, and download it for a slide or a report.">
+  <link rel="icon" href="../favicon.ico">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="tool.css">
+  <link rel="stylesheet" href="bridge-chart-maker.css">
+  <script>try { document.documentElement.dataset.theme = localStorage.theme || "" } catch {}</script>
+  <script src="../script.js" defer></script>
+  <script src="bridge-chart-maker.js" defer></script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5VM2JMB6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+</head>
+<body class="tool">
+<header class="tool-head">
+  <h1><a href="./" aria-label="Bridge Chart Maker: back to the tools"><span aria-hidden="true">←</span>Bridge Chart Maker</a></h1>
+  <span class="tool-actions"><span class="tool-views" role="group" aria-label="Show"><button type="button" value="chart" aria-pressed="true">Chart</button><button type="button" value="figures" aria-pressed="false">Figures</button></span><button type="button" popovertarget="how">How it works</button></span>
+</header>
+
+<main>
+    <div id="how" class="how flow" popover>
+      <p>The chart is drawn as you type. Enter the starting figure, then each change as its effect on profit: plus is better and minus is worse, so a cost that rose by 18 is entered as −18. If the closing figure is left blank, the chart shows what the changes add up to. If the actual is entered, any difference the changes do not account for is drawn as a grey bar.</p>
+      <p>Rows can be pasted directly from a spreadsheet and dragged into a different order. The chart downloads as SVG or PNG at 1600×900, and the figures are kept in your browser only.</p>
+      <button type="button" popovertarget="how" popovertargetaction="hide">Close</button>
+    </div>
+    <noscript><p>This tool requires JavaScript, which is turned off in this browser.</p></noscript>
+
+  <figure class="bridge" hidden>
+    <div class="bridge-chart"></div>
+    <p class="bridge-check" aria-live="polite"></p>
+
+    <div class="bridge-scroll">
+    <div class="bridge-sheet">
+      <div class="bridge-row" data-row="start">
+        <span></span>
+        <input class="bridge-label" type="text" autocomplete="off" spellcheck="false" aria-label="Starting label">
+        <input class="bridge-amount" type="text" inputmode="decimal" autocomplete="off" aria-label="Starting figure">
+        <span></span>
+      </div>
+      <ol class="bridge-rows" role="list"></ol>
+      <button type="button" class="bridge-row bridge-new" data-add="change"><span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 .5v9M.5 5h9"/></svg></span><span>Add a line</span></button>
+      <div class="bridge-row" data-row="end">
+        <span></span>
+        <input class="bridge-label" type="text" autocomplete="off" spellcheck="false" aria-label="Closing label">
+        <input class="bridge-amount" type="text" inputmode="decimal" autocomplete="off" aria-label="Closing figure. Leave it blank to use what the changes add up to.">
+        <span></span>
+      </div>
+    </div>
+    </div>
+
+    <div class="bridge-settings">
+      <div class="bridge-set">
+        <span class="bridge-name">Bars</span>
+        <span class="bridge-pick" role="group" aria-label="Bars" data-choice="dir"><button type="button" value="columns">Upright</button><button type="button" value="rows">Across</button></span>
+      </div>
+      <label class="bridge-set">
+        <span class="bridge-name">Unit</span>
+        <input class="bridge-unit" type="text" autocomplete="off" spellcheck="false">
+      </label>
+      <div class="bridge-out">
+        <div class="bridge-menu">
+          <button type="button" class="bridge-menu-button" aria-haspopup="menu" aria-expanded="false" aria-controls="bridge-formats"><span>Download</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
+          <div class="bridge-menu-list" id="bridge-formats" role="menu" aria-label="Download as" hidden>
+            <button type="button" role="menuitem" data-out="svg" tabindex="-1">SVG</button>
+            <button type="button" role="menuitem" data-out="png" tabindex="-1">PNG</button>
+          </div>
+        </div>
+        <button type="button" data-out="table">Copy figures</button>
+      </div>
+    </div>
+  </figure>
+  </main>
+
+</body>
+</html>

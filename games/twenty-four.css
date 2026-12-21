@@ -1,0 +1,24 @@
+/* twenty-four: loaded after style.css and tool.css, joining their layers */
+@layer blocks {
+  /* the four numbers in a square of painted tiles, the operations under
+     them, then Undo and Skip; all of it sized to the room there is */
+  .tf-board {
+    --side: min(100cqw, 100cqh - 7.5rem, 22rem);
+    display: grid; justify-items: center; gap: 1rem;
+  }
+  .tf-tiles {
+    display: grid; grid-template-columns: repeat(2, calc(var(--side) / 2 - 0.5rem)); grid-auto-rows: calc(var(--side) / 2 - 0.5rem);
+    gap: 1rem; width: var(--side); height: var(--side);
+  }
+  .tf-tile { font-size: clamp(1.5rem, 1rem + 3cqh, 2.25rem); font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .tf-ops {
+    display: flex; gap: 0.5rem;
+    & button { width: 2.75rem; height: 2.75rem; font-size: 1.5rem; line-height: 1; color: var(--ink); border-radius: 50%; }
+    & button[data-on] { background: var(--accent); color: #fff; }
+  }
+  .tf-actions {
+    display: flex; gap: 0.5rem;
+    & button { padding: 0.3rem 0.8rem; border: var(--rule); background: var(--bg); color: var(--ink); }
+    & button:disabled { color: var(--grey); cursor: default; }
+  }
+}

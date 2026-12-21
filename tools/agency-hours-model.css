@@ -1,0 +1,113 @@
+/* agency-hours-model: loaded after style.css and tool.css, joining their layers */
+@layer blocks {
+  /* The agency hours model (agency-hours-model.js). Hidden
+     until the script runs. The headline figures in boxes, the inputs as
+     a ruled ledger in two groups, then the sensitivity table. The toggle
+     and reset button reuse the bridge's settings styles. */
+  .model {
+    container: model / inline-size;
+    --good: light-dark(#276ed2, #70a6f5);
+    --bad: light-dark(#d54d1d, #f28c5c);
+    --total: light-dark(#34353c, #d6d7dd);
+    --gap: light-dark(#b6b7bc, #4c4d51);
+    --slot: light-dark(#efeff2, #17171a);
+    display: grid; gap: var(--fit-gap); grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+    font-size: var(--text-s); font-variant-numeric: tabular-nums;
+    &[hidden] { display: none; }
+    & input {
+      min-width: 0; padding: 0; border: 0; border-radius: 0; background: none;
+      font: inherit; color: var(--ink);
+      &:focus { outline: none; }
+    }
+    & [data-tone="good"] { color: var(--good); }
+    & [data-tone="bad"] { color: var(--bad); }
+  }
+
+  /* five figures in a row; on phones, three over two, with smaller type */
+  .model-figures {
+    display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.5rem; margin: 0;
+    & > div { grid-column: span 2; }
+    & > :nth-child(n + 4) { grid-column: span 3; }
+    @container model (inline-size > 34rem) {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      & > :nth-child(n) { grid-column: auto; }
+    }
+    @container model (inline-size <= 34rem) {
+      & > :nth-child(n) { padding: 0.45rem 0.55rem 0.5rem; gap: 0.25rem; }
+      & dt { font-size: 0.6875rem; line-height: 1.25; }
+      & dd { font-size: 1.0625rem; }
+    }
+    & > div { display: grid; gap: 0.5rem; align-content: space-between; padding: clamp(0.5rem, 1.5 * var(--svh), 0.9rem) 1rem; border: var(--rule); background: var(--slot); }
+    & dt { color: var(--muted); }
+    & dd { margin: 0; font-size: 1.375rem; font-weight: 600; line-height: 1.1; }
+  }
+
+  /* the figures stay in view; the inputs and the table share the rest, side
+     by side from 56rem */
+  .model-scroller {
+    display: grid; gap: 1.25rem; align-content: start;
+    @container model (inline-size > 52rem) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: var(--space-l); }
+  }
+  .model-sheet {
+    display: grid; gap: 1.25rem; align-content: start;
+    @container model (34rem < inline-size <= 52rem) { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    & fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+    & legend { padding: 0 0 0.45em; font-size: 16px; font-weight: 500; letter-spacing: -0.02em; }
+  }
+  .model-row {
+    display: grid; grid-template-columns: minmax(0, 1fr) 6.5rem; column-gap: 0.75rem; align-items: center;
+    border-bottom: var(--rule); color: var(--muted); cursor: text;
+    &:first-of-type { border-top: 1px solid var(--ink); }
+    & input { padding-block: clamp(0.3em, 0.7 * var(--svh), 0.55em); text-align: right; }
+    &:focus-within { background: var(--slot); box-shadow: inset 0 -2px var(--focus); color: var(--ink); }
+  }
+
+  .model-sensitivity { display: grid; gap: 1rem; & .bridge-settings { padding-top: 0; border-top: 0; } }
+  .model-scroll { overflow-x: auto; }
+  .model-table {
+    width: 100%; margin: 0;
+    & th, & td { width: auto; padding: 0.5em 0.4em; text-align: right; white-space: nowrap; }
+    & thead th { color: var(--muted); font-weight: 500; border-bottom: 1px solid var(--ink); }
+    & tbody th { color: var(--muted); font-weight: 500; }
+    & :is(thead, tbody) th:first-child { text-align: left; width: 1%; padding-left: 0; }
+    & thead tr:first-child :is(th, td) { padding-bottom: 0; border-bottom: 0; }
+    & .model-axis { text-align: center; }
+    /* an outline, not a shadow: the row above's border paints over a shadow */
+    & td[data-current] { background: var(--slot); font-weight: 600; outline: 1px solid var(--ink); outline-offset: -1px; }
+  }
+  /* short laptop screens: closer rows, so nothing needs to scroll */
+  @media (height < 42rem) {
+    .model-sheet { gap: 0.75rem; }
+    .model-sensitivity { gap: 0.6rem; }
+    .model-row input { padding-block: 0.2em; }
+    .model-table :is(th, td) { padding-block: 0.25em; }
+  }
+  .model-levers { color: var(--muted); &:empty { display: none; } }
+
+  /* Under 54.5rem, where the inputs and the table would sit one above the
+     other, they take turns instead ("Inputs" and "Table" by the tool's
+     name), so neither has to scroll. Wider, both show and the switch
+     hides. */
+  @media (width >= 54.5rem) { .tool-head .tool-views { display: none; } }
+  @media (width < 54.5rem) {
+    .model:not([data-view="table"]) .model-sensitivity { display: none; }
+    .model[data-view="table"] .model-sheet { display: none; }
+  }
+  /* phones: the table's figures are set closer, so it never runs wider
+     than the screen */
+  @media (width < 30rem) {
+    .model .model-table :is(th, td) { padding-inline: 0.2em; font-size: 0.8125rem; }
+    .model .model-table :is(thead, tbody) th:first-child { padding-right: 0.4em; }
+  }
+  @media (width < 23rem) { .model .model-table :is(th, td) { font-size: 0.75rem; } }
+  /* the table view shows figures of its own, so the five boxes step aside */
+  @media (width < 54.5rem) { .model[data-view="table"] { grid-template-rows: minmax(0, 1fr); & .model-figures { display: none; } } }
+  /* short phones: closer input rows and smaller boxes */
+  @media (width < 54.5rem) and (height < 46rem) {
+    .model { gap: 0.75rem; }
+    .model .model-row input { padding-block: 0.2em; }
+    .model .model-sheet { gap: 0.6rem; }
+    .model .model-sheet legend { padding-bottom: 0.25em; }
+    .model .model-figures > :nth-child(n) { padding: 0.35rem 0.5rem; gap: 0.15rem; }
+  }
+}

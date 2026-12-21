@@ -1,0 +1,33 @@
+/* flip: loaded after style.css and tool.css, joining their layers */
+@layer blocks {
+  /* sixty-four flat green squares, as large as the room allows */
+  .flip-board {
+    --side: min(100cqw, 100cqh, 40rem);
+    display: grid; grid-template-columns: repeat(8, 1fr); gap: calc(var(--side) * 0.006);
+    width: var(--side); height: var(--side);
+  }
+  .tool .flip-square {
+    position: relative; background: var(--green); cursor: default;
+    &[data-open] { cursor: pointer; }
+    /* a disc, or the small dot of a square you can use */
+    & > span { grid-area: 1 / 1; border-radius: 50%; width: 78%; height: 78%; }
+    & > span[data-disc="1"] { background: #000; }
+    & > span[data-disc="2"] { background: #fff; }
+    & > span[data-new] { animation: game-in 0.2s ease; }
+    &[data-open] > span { width: 18%; height: 18%; background: #000; }
+    /* the computer's last move */
+    &[data-last]::after { content: ""; grid-area: 1 / 1; z-index: 1; width: 16%; height: 16%; border-radius: 50%; background: var(--accent); }
+  }
+  @media (hover: hover) { .tool .flip-square[data-open]:hover > span { width: 78%; height: 78%; } }
+  /* a disc turning over: it narrows in its old colour and widens in its new
+     one, the nearest to the move first */
+  @media (prefers-reduced-motion: no-preference) {
+    .tool .flip-square > span[data-turn] { animation: flip-turn 0.32s ease-in-out both; animation-delay: var(--wait); }
+  }
+  @keyframes flip-turn {
+    0% { scale: 1 1; background: var(--was); }
+    50% { scale: 0 1; background: var(--was); }
+    51% { scale: 0 1; }
+    100% { scale: 1 1; }
+  }
+}

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Walls · Simon Musgrave</title>
+  <meta name="description" content="Race a disc across the board, and build walls to lengthen the computer's way.">
+  <link rel="icon" href="../favicon.ico?v=2">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
+  <link rel="stylesheet" href="../style.css?v=6">
+  <link rel="stylesheet" href="../tools/tool.css?v=6">
+  <link rel="stylesheet" href="game.css?v=5">
+  <link rel="stylesheet" href="walls.css?v=1">
+  <script src="../script.js?v=2" defer></script>
+  <script src="walls.js?v=1" defer></script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5VM2JMB6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+</head>
+<body class="tool">
+<header class="tool-head">
+  <h1><a href="../">Simon Musgrave</a> &gt; <a href="./">Games</a> &gt; <span>Walls</span></h1>
+  <span class="tool-actions"><button type="button" class="game-reset">Reset</button><button type="button" popovertarget="how">How it works</button></span>
+</header>
+
+<main>
+    <div id="how" class="how flow" popover>
+      <p>You are the black disc and the computer is the white one. Be the first to reach the far side of the board: yours is the top row and the computer's is the bottom one.</p>
+      <p>Each turn, either move or build. To move, press a dot, one square up, down or to the side. Where the two discs meet, one can jump over the other.</p>
+      <p>To build, press a corner where four squares meet. A red wall shows where it would go, two squares long. Press again to turn it, then press Build. Walls stay for the rest of the game, and can never close off the last way across. Each side has ten.</p>
+      <p>You and the computer take turns to go first, one game each. Your record stays in this browser only. Reset clears it and starts a new game.</p>
+      <button type="button" popovertarget="how" popovertargetaction="hide">Close</button>
+    </div>
+    <noscript><p>This game requires JavaScript, which is turned off in this browser.</p></noscript>
+
+  <figure class="game walls" hidden>
+    <p class="game-ask" aria-live="polite">Press a dot to move, or a corner to build.</p>
+    <div class="game-board"><div class="walls-board"></div></div>
+    <div class="game-after">
+      <div class="walls-actions"><button type="button" data-do="build" disabled>Build</button></div>
+      <p class="game-grade" aria-live="polite"></p>
+      <p class="game-detail"></p>
+      <button type="button" class="game-next">Play again</button>
+    </div>
+    <dl class="game-record">
+      <div><dt>Won</dt><dd data-stat="won">0</dd></div>
+      <div><dt>Lost</dt><dd data-stat="lost">0</dd></div>
+    </dl>
+  </figure>
+</main>
+</body>
+</html>

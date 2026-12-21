@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ricochet · Simon Musgrave</title>
+  <meta name="description" content="Slide discs that only stop when they hit something, and reach the target in the fewest moves.">
+  <link rel="icon" href="../favicon.ico?v=2">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
+  <link rel="stylesheet" href="../style.css?v=6">
+  <link rel="stylesheet" href="../tools/tool.css?v=6">
+  <link rel="stylesheet" href="game.css?v=5">
+  <link rel="stylesheet" href="ricochet.css?v=1">
+  <script src="../script.js?v=2" defer></script>
+  <script src="ricochet.js?v=1" defer></script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5VM2JMB6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+</head>
+<body class="tool">
+<header class="tool-head">
+  <h1><a href="../">Simon Musgrave</a> &gt; <a href="./">Games</a> &gt; <span>Ricochet</span></h1>
+  <span class="tool-actions"><button type="button" class="game-reset">Reset</button><button type="button" popovertarget="how">How it works</button></span>
+</header>
+
+<main>
+    <div id="how" class="how flow" popover>
+      <p>Bring the black disc to rest on the yellow square, in as few moves as possible. A disc slides in a straight line until it meets a wall, the edge or another disc, and passing over the square does not count.</p>
+      <p>Press a disc to choose it, then a dot to slide it there. The white discs can be moved too, to give the black one something to stop against. The arrow keys also work.</p>
+      <p>Every puzzle can be solved, and the line above the board says in how many moves. They get harder as you solve more of them. Show me ends the puzzle and plays the shortest answer.</p>
+      <p>"In fewest" counts the puzzles you solved in the fewest moves possible. Your record stays in this browser only. Reset clears it.</p>
+      <button type="button" popovertarget="how" popovertargetaction="hide">Close</button>
+    </div>
+    <noscript><p>This game requires JavaScript, which is turned off in this browser.</p></noscript>
+
+  <figure class="game ricochet" hidden>
+    <p class="game-ask" aria-live="polite">Slide the black disc to the yellow square.</p>
+    <div class="game-board"><div class="ricochet-board"></div></div>
+    <div class="game-after">
+      <div class="ricochet-actions"><button type="button" data-do="undo" disabled>Undo</button><button type="button" data-do="again" disabled>Start again</button><button type="button" data-do="show">Show me</button></div>
+      <p class="game-grade" aria-live="polite"></p>
+      <p class="game-detail"></p>
+      <button type="button" class="game-next">Next puzzle</button>
+    </div>
+    <dl class="game-record">
+      <div><dt>Solved</dt><dd data-stat="solved">0</dd></div>
+      <div><dt>In fewest</dt><dd data-stat="fewest">0</dd></div>
+      <div><dt>Shown</dt><dd data-stat="shown">0</dd></div>
+    </dl>
+  </figure>
+</main>
+</body>
+</html>

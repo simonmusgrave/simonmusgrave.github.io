@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flip · Simon Musgrave</title>
+  <meta name="description" content="Trap the computer's discs between your own to turn them over, and finish with the most.">
+  <link rel="icon" href="../favicon.ico?v=2">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
+  <link rel="stylesheet" href="../style.css?v=6">
+  <link rel="stylesheet" href="../tools/tool.css?v=6">
+  <link rel="stylesheet" href="game.css?v=5">
+  <link rel="stylesheet" href="flip.css?v=1">
+  <script src="../script.js?v=2" defer></script>
+  <script src="flip.js?v=1" defer></script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5VM2JMB6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+</head>
+<body class="tool">
+<header class="tool-head">
+  <h1><a href="../">Simon Musgrave</a> &gt; <a href="./">Games</a> &gt; <span>Flip</span></h1>
+  <span class="tool-actions"><button type="button" class="game-reset">Reset</button><button type="button" popovertarget="how">How it works</button></span>
+</header>
+
+<main>
+    <div id="how" class="how flow" popover>
+      <p>You are black and the computer is white. Place a disc so that one or more of the computer's discs lie in a straight line between it and another of yours, across, down or diagonally. Every disc trapped that way turns over to your colour.</p>
+      <p>The small dots mark the squares you can use. A player who cannot move misses a turn. When neither can move, the player with more discs wins. A red dot marks the computer's last move.</p>
+      <p>You and the computer take turns to go first, one game each. Your record stays in this browser only. Reset clears it.</p>
+      <button type="button" popovertarget="how" popovertargetaction="hide">Close</button>
+    </div>
+    <noscript><p>This game requires JavaScript, which is turned off in this browser.</p></noscript>
+
+  <figure class="game flip" hidden>
+    <p class="game-ask" aria-live="polite">Trap white discs between black to turn them.</p>
+    <div class="game-board"><div class="flip-board"></div></div>
+    <div class="game-after">
+      <p class="game-grade" aria-live="polite"></p>
+      <p class="game-detail"></p>
+      <button type="button" class="game-next">Play again</button>
+    </div>
+    <dl class="game-record">
+      <div><dt>Won</dt><dd data-stat="won">0</dd></div>
+      <div><dt>Drawn</dt><dd data-stat="drawn">0</dd></div>
+      <div><dt>Lost</dt><dd data-stat="lost">0</dd></div>
+    </dl>
+  </figure>
+</main>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paths · Simon Musgrave</title>
+  <meta name="description" content="Lay tiles to carry a path onwards, and stay on the board longer than the computer.">
+  <link rel="icon" href="../favicon.ico?v=2">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
+  <link rel="stylesheet" href="../style.css?v=6">
+  <link rel="stylesheet" href="../tools/tool.css?v=6">
+  <link rel="stylesheet" href="game.css?v=5">
+  <link rel="stylesheet" href="paths.css?v=1">
+  <script src="../script.js?v=2" defer></script>
+  <script src="paths.js?v=1" defer></script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5VM2JMB6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+</head>
+<body class="tool">
+<header class="tool-head">
+  <h1><a href="../">Simon Musgrave</a> &gt; <a href="./">Games</a> &gt; <span>Paths</span></h1>
+  <span class="tool-actions"><button type="button" class="game-reset">Reset</button><button type="button" popovertarget="how">How it works</button></span>
+</header>
+
+<main>
+    <div id="how" class="how flow" popover>
+      <p>You are the black disc and the computer is the white one. Each turn, a tile goes on the square in front of your disc, and the disc follows the path as far as it leads. The last one left on the board wins.</p>
+      <p>Press one of your three tiles to choose it, and press it again to turn it. The board shows where it would take you, with a ring at the end. Press Place to lay it.</p>
+      <p>A tile moves both discs where both are beside it, so the computer can be led off the board too. Where both leave at once, or run into each other, the game is a draw.</p>
+      <p>You and the computer take turns to go first, one game each. Your record stays in this browser only. Reset clears it and starts a new game.</p>
+      <button type="button" popovertarget="how" popovertargetaction="hide">Close</button>
+    </div>
+    <noscript><p>This game requires JavaScript, which is turned off in this browser.</p></noscript>
+
+  <figure class="game paths" hidden>
+    <p class="game-ask" aria-live="polite">Choose a tile, turn it, then place it.</p>
+    <div class="game-board"><div class="paths-board"></div></div>
+    <div class="game-after">
+      <div class="paths-actions"><button type="button" data-do="turn">Turn</button><button type="button" data-do="place">Place</button></div>
+      <p class="game-grade" aria-live="polite"></p>
+      <p class="game-detail"></p>
+      <button type="button" class="game-next">Play again</button>
+    </div>
+    <dl class="game-record">
+      <div><dt>Won</dt><dd data-stat="won">0</dd></div>
+      <div><dt>Drawn</dt><dd data-stat="drawn">0</dd></div>
+      <div><dt>Lost</dt><dd data-stat="lost">0</dd></div>
+    </dl>
+  </figure>
+</main>
+</body>
+</html>

@@ -1,0 +1,23 @@
+/* mosaic: loaded after style.css and tool.css, joining their layers */
+@layer blocks {
+  /* the board leaves room for the corner names above and below it */
+  .mosaic .game-stage {
+    & svg { inset: calc(1.75 * var(--text)) 0; height: calc(100% - 3.5 * var(--text)); cursor: default; }
+    & svg[data-done] { cursor: pointer; }
+    & rect { shape-rendering: crispEdges; }
+  }
+  /* The seven colours, numbered, wait where the result will be, so nothing
+     moves; the ones that can't be chosen fade back. */
+  .mosaic .game-after { position: relative; }
+  .mosaic-pick {
+    position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: center; gap: 0.4rem;
+    .mosaic .game-after:not([data-done]) > & { visibility: visible; }
+    .mosaic .game-after[data-done] > & { display: none; }
+  }
+  .tool .mosaic-paint {
+    width: clamp(2.4rem, 11vw, 3rem); aspect-ratio: 1; display: grid; place-items: center; text-align: center;
+    &:disabled { opacity: 0.18; cursor: default; }
+    &:enabled:active { outline: 2px solid var(--ink); outline-offset: 2px; }
+  }
+  @media (hover: hover) { .tool .mosaic-paint:enabled:hover { outline: 2px solid var(--ink); outline-offset: 2px; } }
+}

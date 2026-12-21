@@ -1,0 +1,48 @@
+/* paths: loaded after style.css and tool.css, joining their layers */
+@layer blocks {
+  /* six squares by six, with your three tiles under them, or beside them
+     where the room is wider than it is tall */
+  .paths-board {
+    --side: min(100cqw, 81cqh, 40rem); --tile: calc(var(--side) / 6);
+    display: flex; flex-direction: column; align-items: center; gap: calc(var(--tile) * 0.35);
+  }
+  @container (min-aspect-ratio: 5 / 4) { .paths-board { --side: min(80cqw, 100cqh, 40rem); flex-direction: row; } }
+  .paths-table {
+    width: var(--side); height: var(--side);
+    & .square { fill: var(--slot); }
+  }
+  .paths-board {
+    & .tile { fill: var(--green); }
+    & .line { fill: none; stroke: #fff; stroke-width: 5; }
+    /* a border in the tile's colour, so one path passes over another */
+    & .under { fill: none; stroke: var(--green); stroke-width: 13; }
+    & .line[data-who] { stroke-width: 13; }
+    & .under[data-who] { stroke-width: 21; }
+    & .line[data-who="0"] { stroke: #000; }
+    /* the tile being chosen, on the board and in your hand */
+    & .plan { fill: none; stroke: #000; stroke-width: 5; }
+    & .disc { stroke: var(--green); stroke-width: 3; }
+    & .disc[data-who="1"] { fill: #fff; stroke: #000; stroke-width: 5; }
+    & .end { fill: none; stroke: var(--accent); stroke-width: 7; }
+  }
+  .paths-hand { display: flex; gap: calc(var(--tile) * 0.2); }
+  @container (min-aspect-ratio: 5 / 4) { .paths-hand { flex-direction: column; } }
+  .tool .paths-tile {
+    width: var(--tile); height: var(--tile); touch-action: manipulation; user-select: none; -webkit-user-select: none;
+    & svg { width: 100%; height: 100%; }
+    &[aria-pressed="true"] { outline: 3px solid #000; outline-offset: 2px; }
+    &:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    &:disabled { cursor: default; }
+    &[data-gone] { visibility: hidden; }
+  }
+  /* the choices during a game wait where the result will be, so nothing
+     moves */
+  .paths .game-after { position: relative; }
+  .paths-actions {
+    position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: center; gap: 0.5rem;
+    & button { padding: 0.3rem 0.8rem; background: var(--slot); color: var(--ink); }
+    & button:disabled { color: var(--grey); cursor: default; }
+    .paths .game-after:not([data-done]) > & { visibility: visible; }
+    .paths .game-after[data-done] > & { display: none; }
+  }
+}

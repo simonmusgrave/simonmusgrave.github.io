@@ -1,0 +1,4 @@
+/* noughts-and-crosses: loaded after style.css and tool.css, joining their layers */
+@layer blocks {
+  .noughts-and-crosses .game-stage svg { cursor: pointer; }
+}

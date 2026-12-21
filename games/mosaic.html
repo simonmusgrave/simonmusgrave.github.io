@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mosaic · Simon Musgrave</title>
+  <meta name="description" content="Take turns with the computer to choose a colour and spread your territory across the board. Hold more than half to win.">
+  <link rel="icon" href="../favicon.ico?v=2">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
+  <link rel="stylesheet" href="../style.css?v=6">
+  <link rel="stylesheet" href="../tools/tool.css?v=6">
+  <link rel="stylesheet" href="game.css?v=5">
+  <link rel="stylesheet" href="mosaic.css?v=1">
+  <script src="../script.js?v=2" defer></script>
+  <script src="mosaic.js?v=1" defer></script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5VM2JMB6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+</head>
+<body class="tool">
+<header class="tool-head">
+  <h1><a href="../">Simon Musgrave</a> &gt; <a href="./">Games</a> &gt; <span>Mosaic</span></h1>
+  <span class="tool-actions"><button type="button" class="game-reset">Reset</button><button type="button" popovertarget="how">How it works</button></span>
+</header>
+
+<main>
+    <div id="how" class="how flow" popover>
+      <p>You start in the bottom left corner and the computer in the top right. On your turn, choose a colour: your whole territory takes that colour, and every square of it touching your territory joins it.</p>
+      <p>You can't choose your own colour or the computer's. Choosing the colour the computer needs next is often as useful as taking ground yourself.</p>
+      <p>The first to hold more than half the board wins. If the two territories lock each other out first, the game ends there, and each side takes the squares only it can reach. The colours can also be chosen with the keys 1 to 7. Your record stays in this browser only. Reset clears it and starts a new game.</p>
+      <button type="button" popovertarget="how" popovertargetaction="hide">Close</button>
+    </div>
+    <noscript><p>This game requires JavaScript, which is turned off in this browser.</p></noscript>
+
+  <figure class="game mosaic" hidden>
+    <p class="game-ask" aria-live="polite">Choose a colour to spread your territory.</p>
+    <div class="game-stage"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Mosaic board"></svg></div>
+    <div class="game-after">
+      <div class="mosaic-pick" role="group" aria-label="Choose a colour"></div>
+      <p class="game-grade" aria-live="polite"></p>
+      <p class="game-detail"></p>
+      <button type="button" class="game-next">Play again</button>
+    </div>
+    <dl class="game-record">
+      <div><dt>Won</dt><dd data-stat="won">0</dd></div>
+      <div><dt>Drawn</dt><dd data-stat="drawn">0</dd></div>
+      <div><dt>Lost</dt><dd data-stat="lost">0</dd></div>
+    </dl>
+  </figure>
+</main>
+</body>
+</html>

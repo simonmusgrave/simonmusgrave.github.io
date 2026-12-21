@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cash Flow · Simon Musgrave</title>
+  <meta name="description" content="See the cash balance week by week, and when it is at its lowest.">
+  <link rel="icon" href="../favicon.ico?v=2">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
+  <link rel="stylesheet" href="../style.css?v=6">
+  <link rel="stylesheet" href="tool.css?v=6">
+  <link rel="stylesheet" href="cash-flow.css?v=1">
+  <script src="../script.js?v=2" defer></script>
+  <script src="cash-flow.js?v=1" defer></script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5VM2JMB6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+</head>
+<body class="tool">
+<header class="tool-head">
+  <h1><a href="../">Simon Musgrave</a> &gt; <a href="./">Tools</a> &gt; <span>Cash Flow</span></h1>
+  <span class="tool-actions"><span class="tool-views" role="group" aria-label="Show"><button type="button" value="chart" aria-pressed="true">Chart</button><button type="button" value="figures" aria-pressed="false">Figures</button></span><button type="button" class="ledger-reset">Reset</button><button type="button" popovertarget="how">How it works</button></span>
+</header>
+
+<main>
+    <div id="how" class="how flow" popover>
+      <p>Enter the opening balance, then the money expected in and out: the amount, the week it first arrives or leaves, and how often it repeats. The chart shows the balance at the end of each week.</p>
+      <p>The minimum balance is the least you want to hold. It is drawn as a grey line across the chart, and any week that ends below it is shown in red.</p>
+      <p>To see the effect of a late payment or a delayed cost, change its week. The balance can dip lower within a week than at the end of it, depending on the days on which money moves.</p>
+      <p>Reset puts back the example figures. Everything stays in your browser.</p>
+      <button type="button" popovertarget="how" popovertargetaction="hide">Close</button>
+    </div>
+    <noscript><p>This tool requires JavaScript, which is turned off in this browser.</p></noscript>
+
+  <figure class="ledger cash" hidden aria-label="Cash flow">
+    <dl class="cash-figures">
+      <div><dt>Lowest balance</dt><dd data-out="low"></dd></div>
+      <div><dt>At its lowest in</dt><dd data-out="when"></dd></div>
+      <div><dt>Closing balance</dt><dd data-out="close"></dd></div>
+      <div><dt data-out="net-name"></dt><dd data-out="net"></dd></div>
+    </dl>
+    <div class="ledger-chart"></div>
+    <p class="ledger-note" aria-live="polite"></p>
+
+    <div class="ledger-scroll">
+      <label class="ledger-row cash-one ledger-first"><span>Opening balance</span><input data-key="open" type="text" autocomplete="off"></label>
+      <label class="ledger-row cash-one"><span>Minimum balance</span><input data-key="min" type="text" inputmode="decimal" autocomplete="off"></label>
+      <section data-group="in">
+        <div class="ledger-row ledger-names ledger-top"><h2>Money in</h2><span aria-hidden="true">Amount</span><span aria-hidden="true">Week</span><span aria-hidden="true">Repeats</span><span></span></div>
+        <ol class="ledger-rows" role="list"></ol>
+        <button type="button" class="ledger-row ledger-add"><span>Add money in</span></button>
+      </section>
+      <section data-group="out">
+        <div class="ledger-row ledger-names ledger-top"><h2>Money out</h2><span aria-hidden="true">Amount</span><span aria-hidden="true">Week</span><span aria-hidden="true">Repeats</span><span></span></div>
+        <ol class="ledger-rows" role="list"></ol>
+        <button type="button" class="ledger-row ledger-add"><span>Add money out</span></button>
+      </section>
+    </div>
+
+    <div class="ledger-actions">
+      <span class="ledger-pick" role="group" aria-label="Weeks to show"><button type="button" value="13">13 weeks</button><button type="button" value="26">26 weeks</button></span>
+      <button type="button" class="ledger-button" data-out="copy">Copy figures</button>
+    </div>
+  </figure>
+</main>
+
+</body>
+</html>

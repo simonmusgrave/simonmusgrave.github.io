@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stack · Simon Musgrave</title>
+  <meta name="description" content="Drop each sliding block on the tower, and build it as high as possible.">
+  <link rel="icon" href="../favicon.ico?v=2">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
+  <link rel="stylesheet" href="../style.css?v=6">
+  <link rel="stylesheet" href="../tools/tool.css?v=6">
+  <link rel="stylesheet" href="game.css?v=5">
+  <link rel="stylesheet" href="stack.css?v=1">
+  <script src="../script.js?v=2" defer></script>
+  <script src="stack.js?v=1" defer></script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5VM2JMB6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+</head>
+<body class="tool">
+<header class="tool-head">
+  <h1><a href="../">Simon Musgrave</a> &gt; <a href="./">Games</a> &gt; <span>Stack</span></h1>
+  <span class="tool-actions"><button type="button" class="game-reset">Reset</button><button type="button" popovertarget="how">How it works</button></span>
+</header>
+
+<main>
+    <div id="how" class="how flow" popover>
+      <p>A block slides from side to side above the tower. Tap, or press the space bar, to drop it. Whatever hangs over the edge is cut off, so the next block is narrower.</p>
+      <p>A block that lands exactly in place turns white and keeps its full width. The blocks speed up as the tower grows, and the game ends when one misses it altogether.</p>
+      <p>Your score is the number of blocks placed. Your record stays in this browser only. Reset clears it.</p>
+      <button type="button" popovertarget="how" popovertargetaction="hide">Close</button>
+    </div>
+    <noscript><p>This game requires JavaScript, which is turned off in this browser.</p></noscript>
+
+  <figure class="game stack" hidden>
+    <p class="game-ask" aria-live="polite">Tap or press space to drop the block.</p>
+    <div class="game-stage"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Stack"></svg></div>
+    <div class="game-after">
+      <p class="game-grade" aria-live="polite"></p>
+      <p class="game-detail"></p>
+      <button type="button" class="game-next">Play again</button>
+    </div>
+    <dl class="game-record">
+      <div><dt>Games</dt><dd data-stat="games">0</dd></div>
+      <div><dt>Average</dt><dd data-stat="average">0</dd></div>
+      <div><dt>Best</dt><dd data-stat="best">0</dd></div>
+    </dl>
+  </figure>
+</main>
+</body>
+</html>

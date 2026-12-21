@@ -1,0 +1,23 @@
+/* lights-out: loaded after style.css and tool.css, joining their layers */
+@layer blocks {
+  /* twenty-five squares, yellow when lit and black when not */
+  .lo-board {
+    --side: min(100cqw, 100cqh, 32rem);
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: calc(var(--side) * 0.015);
+    width: var(--side); height: var(--side);
+    &[data-done] .lo-tile { cursor: default; }
+  }
+  .tool .lo-tile {
+    background: var(--ink); transition: background-color 0.15s;
+    &[aria-pressed="true"] { background: var(--yellow); }
+  }
+  /* the two choices during a puzzle wait where the result will be, so
+     nothing moves */
+  .lights-out .game-after { position: relative; }
+  .lo-actions {
+    position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: center; gap: 0.5rem;
+    & button { padding: 0.3rem 0.8rem; background: var(--slot); color: var(--ink); }
+    .lights-out .game-after:not([data-done]) > & { visibility: visible; }
+    .lights-out .game-after[data-done] > & { display: none; }
+  }
+}

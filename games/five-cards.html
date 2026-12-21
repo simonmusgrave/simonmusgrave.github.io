@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Five Cards · Simon Musgrave</title>
+  <meta name="description" content="Move by the cards in hand, each of which passes to the other side once it is used.">
+  <link rel="icon" href="../favicon.ico?v=2">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
+  <link rel="stylesheet" href="../style.css?v=6">
+  <link rel="stylesheet" href="../tools/tool.css?v=6">
+  <link rel="stylesheet" href="game.css?v=5">
+  <link rel="stylesheet" href="five-cards.css?v=1">
+  <script src="../script.js?v=2" defer></script>
+  <script src="five-cards.js?v=1" defer></script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5VM2JMB6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+</head>
+<body class="tool">
+<header class="tool-head">
+  <h1><a href="../">Simon Musgrave</a> &gt; <a href="./">Games</a> &gt; <span>Five Cards</span></h1>
+  <span class="tool-actions"><button type="button" class="game-reset">Reset</button><button type="button" popovertarget="how">How it works</button></span>
+</header>
+
+<main>
+    <div id="how" class="how flow" popover>
+      <p>You are black and the computer is white. The square piece on each side is the leader. Win by taking the computer's leader, or by moving your own to the ringed square where the computer's began.</p>
+      <p>Five cards say how pieces can move. On each, the black square is the piece and the blue ones are where it can go. You hold two, the computer holds two, and the fifth waits between you.</p>
+      <p>Press one of your cards, then a piece, then a dot. The card you use goes to the middle, for the computer to pick up after its turn, and you pick up the one that was there. The computer's cards are shown as they work for it.</p>
+      <p>You and the computer take turns to go first, one game each. Your record stays in this browser only. Reset clears it and starts a new game.</p>
+      <button type="button" popovertarget="how" popovertargetaction="hide">Close</button>
+    </div>
+    <noscript><p>This game requires JavaScript, which is turned off in this browser.</p></noscript>
+
+  <figure class="game five-cards" hidden>
+    <p class="game-ask" aria-live="polite">Choose a card, then a piece to move.</p>
+    <div class="game-board"><div class="five-cards-board"></div></div>
+    <div class="game-after">
+      <p class="game-grade" aria-live="polite"></p>
+      <p class="game-detail"></p>
+      <button type="button" class="game-next">Play again</button>
+    </div>
+    <dl class="game-record">
+      <div><dt>Won</dt><dd data-stat="won">0</dd></div>
+      <div><dt>Lost</dt><dd data-stat="lost">0</dd></div>
+    </dl>
+  </figure>
+</main>
+</body>
+</html>

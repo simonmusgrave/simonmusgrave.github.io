@@ -1,0 +1,20 @@
+/* price-volume-mix: loaded after style.css and tool.css, joining their layers */
+@layer blocks {
+  /* the look is tool.css's .ledger; here, its columns: the product, units and
+     price twice, the change where there's room for it, and the remove button */
+  .pvm {
+    --cols: minmax(0, 1fr) 3.2rem 3.2rem 3.2rem 3.2rem 1rem;
+    @media (width >= 72rem) { --cols: minmax(0, 1fr) 4.5rem 4rem 4.5rem 4rem 5.5rem 1.25rem; }
+    margin-top: calc(-1 * var(--fit-gap)); /* it has no headline figures, so closes up their gap */
+    & .ledger-row { column-gap: 0.375rem; }
+    & li input:not(:first-child) { text-align: right; }
+    & [data-tone="+"] { color: var(--good); }
+    & [data-tone="-"] { color: var(--bad-text); }
+  }
+  .pvm-change { @media (width < 72rem) { display: none; } }
+  /* the names of the two periods, each over its units and price */
+  .pvm .pvm-periods {
+    border-bottom: 0;
+    & input { grid-column: span 2; text-align: right; }
+  }
+}

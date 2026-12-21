@@ -1,0 +1,243 @@
+/* Every tool page, and every game (../games/, which adds game.css): style.css (the site's look, in the "site" layer), then
+   this file, then the tool's own CSS and script. The layers below come after
+   "site", so the tools' rules win over the plain page styles. */
+@layer reset, tokens, base, blocks, print;
+
+@layer reset {
+  .tool main *, .tool main *::before, .tool main *::after { box-sizing: border-box; margin: 0; }
+  .tool main :is(ul, ol) { padding: 0; list-style: none; color: inherit; }
+  .tool main :is(img, svg) { display: block; max-width: 100%; height: auto; }
+  .tool :is(input, button, textarea, select) { font: inherit; }
+}
+
+/* what the tools were built with, set to the site's text size */
+@layer tokens {
+  :root {
+    --bg: var(--paper);
+    --muted: var(--grey);
+    --focus: var(--accent);
+    --on-accent: #000;
+    --rule: 1px solid var(--line);
+    --svh: 1svh;
+    --text-s: var(--text);
+    --fit-text: var(--text);
+    --fit-gap: clamp(0.625rem, 2.6 * var(--svh), 1.75rem);
+    --measure: 38rem;
+    --space-s: 1rem;
+    --space-m: clamp(1.5rem, 1.1rem + 1.8vw, 3rem);
+    --space-l: clamp(3rem, 2rem + 5vw, 8rem);
+  }
+}
+
+@layer base {
+  .tool main button { padding: 0; border: 0; background: none; color: inherit; text-align: inherit; cursor: pointer; }
+  .tool main button:active { color: var(--accent); }
+  @media (hover: hover) { .tool main button:hover { color: var(--accent); } }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+  .tool table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .tool :is(th, td) { padding: 0.55em 0; border-bottom: var(--rule); text-align: left; font-weight: 400; }
+  .tool :is(td, thead th:not(:first-child)) { text-align: right; }
+  .tool thead th { color: var(--muted); }
+}
+
+@layer blocks {
+  /* one screen: the header, the tool's name, the tool in all the room
+     that's left, and a slim foot */
+  body.tool {
+    display: flex; flex-direction: column;
+    /* half a rem short of the screen, so rounding can't bring up a
+       scrollbar */
+    height: calc(100 * var(--svh) - 0.5rem); min-height: 18rem;
+    padding-block: var(--head) 0.75rem;
+    & > main { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+    & > main > figure { flex: 1; min-height: 0; }
+  }
+  /* The header: the site's name, the list and the tool's name, as
+     "Simon Musgrave > Tools > Bridge Chart Maker", the first two of them links;
+     then the tool's options where "FP&A" goes, in its grey. On phones the
+     tool's name takes a second line, with the options at the end of it; where
+     they include a switch of views, they go on a line below. */
+  .tool-head {
+    flex-wrap: wrap; gap: 0.5rem 1.25rem;
+    & h1 { white-space: nowrap; }
+    & .tool-actions { white-space: nowrap; }
+    @media (width < 48rem) { & .tool-actions { font-size: var(--text); } }
+    @media (width < 40rem) {
+      display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 0.4rem;
+      & h1 span { display: block; }
+      & h1, & .tool-actions { grid-area: 1 / 1; }
+      & .tool-actions { place-self: end; line-height: calc(1.14 * var(--head)); }
+      &:has(.tool-views) .tool-actions { grid-row: 2; justify-self: start; }
+    }
+    & .tool-actions, & .tool-views { display: flex; gap: 1.25rem; }
+    @media (width < 40rem) { & .tool-actions, & .tool-views { gap: 0.75rem; } }
+    .tool & button[aria-pressed="true"] { color: var(--ink); }
+  }
+  /* the buttons these blocks recolour (the header's options, Close in the
+     pop-ups, and the settings under the bridge and the hours table) still
+     take the accent when pointed at or pressed */
+  .tool :is(.tool-head, .how, .picker-solid, .bridge-settings) button:active { color: var(--accent); }
+  @media (hover: hover) { .tool :is(.tool-head, .how, .picker-solid, .bridge-settings) button:hover { color: var(--accent); } }
+
+  /* the instructions open over the page, so they take no room on it */
+  .how {
+    margin: auto; width: min(100% - 2 * var(--gutter), var(--measure)); max-height: calc(100 * var(--svh) - 2rem);
+    padding: 1.5rem; border: 0; font-size: var(--text-l); line-height: 1.25;
+    background: var(--bg); color: var(--ink);
+    & > * + * { margin-top: 1em; }
+    &::backdrop { background: rgb(0 0 0 / 0.4); }
+    & button { color: var(--grey); }
+  }
+
+}
+
+@layer print {
+  @media print {
+    body.tool { height: auto; }
+    .tool-head button { display: none; }
+  }
+}
+
+/* shared by the bridge chart maker and the hours model */
+@property --more { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@keyframes more { 0%, 90% { --more: 2.5rem; } 100% { --more: 0px; } }
+@layer blocks {
+  /* A panel that can scroll by itself where a screen is too small, though
+     the layouts are made so it needn't. It never shows a scrollbar, so a
+     stray pixel of rounding can't bring one up. */
+  .bridge-scroll, .model-scroller, .model-scroll, .picker-controls { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
+  .bridge-scroll, .model-scroller { min-height: 0; overflow-y: auto;
+    overscroll-behavior: contain;
+    /* there's no scrollbar, so the lower edge fades while there's more below;
+       where everything fits, nothing shows */
+    @supports (animation-timeline: scroll(self)) {
+      mask-image: linear-gradient(#000 calc(100% - var(--more)), transparent);
+      animation: more linear; animation-timeline: scroll(self);
+    }
+  }
+  /* The settings under the ledger, all on one line (wrapping only when
+     there's no room): each a small name and its control, then the
+     download menu and the copy button at the far end. Every control is
+     the same height. A choice is a pair of buttons, the chosen one in
+     white on black. */
+  .bridge > .bridge-settings { grid-area: settings; }
+  .bridge-settings {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.25rem;
+    padding-top: 0.85rem; border-top: var(--rule);
+  }
+  .bridge-set {
+    display: flex; align-items: center; gap: 0.6rem;
+    & input {
+      width: 4.5rem; padding: 0.3rem 0.5rem; background: var(--slot);
+    }
+  }
+  .bridge-name { color: var(--muted); }
+  .bridge-pick {
+    display: flex; background: var(--slot);
+    & button {
+      padding: 0.3rem 0.65rem; color: var(--muted);
+      &[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+      &:focus-visible { outline-offset: -2px; }
+    }
+  }
+  .bridge-out {
+    display: flex; gap: 0.5rem; margin-left: auto;
+    & > button, & .bridge-menu-button { padding: 0.3rem 0.8rem; background: var(--slot); color: var(--ink); }
+  }
+}
+
+/* shared by Price, Volume, Mix and Cash Flow */
+@layer blocks {
+  /* A chart beside a ledger of inputs. Hidden until the script runs. Every
+     part has a fixed share of the room, so nothing moves as lines are added
+     or messages change; a long ledger scrolls by itself. Each tool sets
+     --cols, the ledger's columns. */
+  .ledger {
+    --good: #1f3dff; --bad: #f33; --bad-text: #e00; /* darker for small figures */
+    display: grid; gap: var(--fit-gap) var(--space-m);
+    grid-template: "figures" auto "chart" minmax(0, 1fr) "note" auto "rows" minmax(0, 1.7fr) "actions" auto / minmax(0, 1fr);
+    @media (width >= 56rem), (width >= 40rem) and (height < 48rem) {
+      grid-template: "figures figures" auto "chart rows" minmax(0, 1fr) "note actions" auto / minmax(0, 1fr) minmax(0, 1fr);
+    }
+    font-variant-numeric: tabular-nums;
+    &[hidden] { display: none; }
+    & input, & select {
+      min-width: 0; width: 100%; padding: 0; border: 0; border-radius: 0; background: none;
+      font: inherit; color: var(--ink);
+      &::placeholder { color: var(--muted); opacity: 1; }
+      &:focus { outline: none; }
+    }
+  }
+  /* phones: the chart and the figures take turns ("Chart" and "Figures") */
+  @media (width >= 40rem) { .tool-head:has(+ main .ledger) .tool-views { display: none; } }
+  @media (width < 40rem) {
+    .ledger {
+      grid-template: "figures" auto "chart" minmax(0, 1fr) "note" auto "actions" auto / minmax(0, 1fr);
+      &:not([data-view="figures"]) .ledger-scroll { display: none; }
+      &[data-view="figures"] {
+        grid-template: "figures" auto "rows" minmax(0, 1fr) / minmax(0, 1fr);
+        & :is(.ledger-chart, .ledger-note, .ledger-actions) { display: none; }
+      }
+    }
+  }
+  .ledger-chart {
+    grid-area: chart; min-height: 0; overflow: hidden;
+    & svg { display: block; overflow: visible; }
+    & rect, & line { shape-rendering: crispEdges; }
+    & .total { fill: #000; }
+    & .good { fill: var(--good); }
+    & .bad { fill: var(--bad); }
+    & .link { fill: #b3b3b3; }
+    & .ink { fill: var(--ink); }
+    & .muted { fill: var(--muted); }
+    /* a white edge, so a line never runs through a figure */
+    & text { stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; paint-order: stroke; }
+  }
+  .ledger-note { grid-area: note; min-height: 1.4em; align-self: center; color: var(--muted); }
+  .ledger-scroll {
+    grid-area: rows; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+    scrollbar-width: none; &::-webkit-scrollbar { display: none; }
+    @supports (animation-timeline: scroll(self)) {
+      mask-image: linear-gradient(#000 calc(100% - var(--more)), transparent);
+      animation: more linear; animation-timeline: scroll(self);
+    }
+  }
+  .ledger .ledger-rows { padding: 0; list-style: none; }
+  .ledger-row {
+    display: grid; grid-template-columns: var(--cols); column-gap: 0.5rem; align-items: center;
+    border-bottom: var(--rule);
+    & > * { min-width: 0; padding-block: clamp(0.3em, 0.75 * var(--svh), 0.55em); }
+    & > :not(:first-child) { text-align: right; }
+    & input { padding-block: clamp(0.3em, 0.75 * var(--svh), 0.55em); }
+    & > span { white-space: nowrap; }
+    &:is(li, label):focus-within { background: var(--slot); box-shadow: inset 0 -2px var(--focus); }
+  }
+  .ledger-names { color: var(--muted); & h2 { font-size: inherit; line-height: inherit; font-weight: 400; color: var(--ink); } }
+  .ledger-top { border-bottom-color: var(--ink); }
+  .ledger-total { border-top: 1px solid var(--ink); border-bottom: 0; margin-top: -1px; }
+  .tool .ledger .ledger-add {
+    width: 100%; color: var(--muted);
+    & > span { grid-column: 1 / -1; text-align: left; }
+    &[hidden] { display: none; }
+  }
+  .ledger .ledger-remove {
+    display: grid; place-items: center; align-self: stretch; padding: 0; color: var(--muted);
+    & svg { width: 9px; height: 9px; fill: none; stroke: currentColor; stroke-width: 1.4; }
+  }
+  @media (hover: hover) {
+    .ledger-row:not(:hover, :focus-within) .ledger-remove { opacity: 0; }
+    .tool .ledger :is(.ledger-add, .ledger-remove, .ledger-actions button, a.ledger-button):hover { color: var(--accent); }
+  }
+  .tool .ledger :is(.ledger-add, .ledger-remove, .ledger-actions button, a.ledger-button):active { color: var(--accent); }
+  .ledger-actions { grid-area: actions; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.5rem; }
+  .tool .ledger .ledger-button { padding: 0.3rem 0.8rem; background: var(--slot); color: var(--ink); text-align: center; text-decoration: none; white-space: nowrap; }
+  .ledger-pick {
+    display: flex; background: var(--slot); margin-right: auto;
+    & button {
+      padding: 0.3rem 0.65rem; color: var(--muted);
+      .tool .ledger &[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+      &:focus-visible { outline-offset: -2px; }
+    }
+  }
+}
+@layer print { @media print { .ledger > :not(.ledger-chart, .cash-figures) { display: none; } } }

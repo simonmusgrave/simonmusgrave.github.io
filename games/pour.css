@@ -1,0 +1,6 @@
+/* pour: loaded after style.css and tool.css, joining their layers */
+@layer blocks {
+  /* smoothed like the liquid's edge, not rounded to a whole pixel, so the two
+     line up */
+  .pour .game-stage rect { shape-rendering: geometricPrecision; }
+}

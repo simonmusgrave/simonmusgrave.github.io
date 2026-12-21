@@ -1,0 +1,10 @@
+/* stack: loaded after style.css and tool.css, joining their layers */
+@layer blocks {
+  .stack .game-stage {
+    & svg { cursor: pointer; }
+    /* blocks slide by fractions of a pixel, so their edges are smoothed */
+    & g rect { shape-rendering: geometricPrecision; }
+  }
+  /* the tower sinks as it grows, so its top stays in view */
+  .stack-tower { transition: transform 0.25s ease-out; }
+}

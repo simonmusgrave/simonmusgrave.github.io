@@ -1,0 +1,48 @@
+/* walls: loaded after style.css and tool.css, joining their layers */
+@layer blocks {
+  /* nine flat pink squares by nine, with gaps wide enough for the walls */
+  .walls-board {
+    --side: min(100cqw, 100cqh, 42rem); --cell: calc(var(--side) / 10.76); --gap: calc(var(--cell) * 0.22); --step: calc(var(--cell) + var(--gap));
+    position: relative; width: var(--side); height: var(--side);
+    & > * { position: absolute; top: 0; left: 0; translate: calc(var(--c) * var(--step)) calc(var(--r) * var(--step)); }
+  }
+  .tool .walls-square {
+    display: grid; place-items: center; width: var(--cell); height: var(--cell); background: var(--pink); cursor: default; touch-action: manipulation;
+    &[data-can] { cursor: pointer; }
+    &[data-can]::before { content: ""; width: 24%; height: 24%; border-radius: 50%; background: #000; }
+  }
+  @media (hover: hover) { .tool .walls-square[data-can]:hover::before { width: 74%; height: 74%; } }
+  .walls-disc {
+    z-index: 1; display: grid; place-items: center; width: var(--cell); height: var(--cell); pointer-events: none;
+    &::before { content: ""; width: 74%; height: 74%; border-radius: 50%; background: #000; }
+    &[data-who="1"]::before { background: #fff; }
+  }
+  /* a wall runs along two squares and the gap between them; the one being
+     planned is red */
+  .walls-wall {
+    z-index: 2; width: calc(2 * var(--cell) + var(--gap)); height: var(--gap); margin-top: var(--cell); background: #000; pointer-events: none;
+    &[data-way="1"] { width: var(--gap); height: calc(2 * var(--cell) + var(--gap)); margin: 0 0 0 var(--cell); }
+    &[data-plan] { background: var(--accent); }
+    &[hidden] { display: none; }
+  }
+  /* the corners, larger than they look, so a finger can find them */
+  .tool .walls-corner {
+    --reach: calc(var(--cell) * 0.74);
+    z-index: 3; display: grid; place-items: center; width: var(--reach); height: var(--reach);
+    margin: calc(var(--cell) + var(--gap) / 2 - var(--reach) / 2) 0 0 calc(var(--cell) + var(--gap) / 2 - var(--reach) / 2);
+    touch-action: manipulation; user-select: none; -webkit-user-select: none;
+    &:disabled { pointer-events: none; }
+  }
+  @media (hover: hover) { .tool .walls-corner:hover::before { content: ""; width: var(--gap); height: var(--gap); background: var(--accent); } }
+  @media (prefers-reduced-motion: no-preference) { .walls-disc { transition: translate 0.2s ease-in-out; } }
+  /* the choices during a game wait where the result will be, so nothing
+     moves */
+  .walls .game-after { position: relative; }
+  .walls-actions {
+    position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: center; gap: 0.5rem;
+    & button { padding: 0.3rem 0.8rem; background: var(--slot); color: var(--ink); }
+    & button:disabled { color: var(--grey); cursor: default; }
+    .walls .game-after:not([data-done]) > & { visibility: visible; }
+    .walls .game-after[data-done] > & { display: none; }
+  }
+}

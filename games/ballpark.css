@@ -1,0 +1,67 @@
+/* ballpark: loaded after style.css and tool.css, joining their layers */
+@layer blocks {
+  /* Ballpark (ballpark.js). Hidden until the script runs. The figure and
+     its scale, the line to place it on, the result, then the record. All
+     of it sits in the middle of the screen, so nothing scrolls. */
+  .ballpark {
+    display: grid; align-content: center; gap: clamp(0.5rem, 7 * var(--svh) - 0.9rem, 3rem);
+    font-variant-numeric: tabular-nums;
+    &[hidden] { display: none; }
+  }
+
+  /* the one large figure on the page: what's to be placed */
+  .ballpark-ask { display: grid; gap: 0.35rem; justify-items: center; text-align: center; }
+  .ballpark-figure { font-size: clamp(2rem, min(1.5rem + 4vw, 12 * var(--svh)), 5.25rem); line-height: 1.1; letter-spacing: -0.01em; }
+  .ballpark-scale { color: var(--grey); }
+
+  /* The line: a tall strip to press anywhere on, with a flat pink bar
+     through its middle. It looks the same before and after a figure is
+     placed; only the two marks arrive. Inset by half a label's width so the
+     end figures never run off the screen. */
+  .ballpark-line {
+    position: relative; height: 6rem; margin-inline: 1.5rem;
+    background: linear-gradient(var(--pink) 0 0) center / 100% 2rem no-repeat;
+    cursor: crosshair; touch-action: manipulation; user-select: none; -webkit-user-select: none;
+    &:focus-visible { outline-offset: 0.5rem; }
+  }
+  .ballpark-end {
+    position: absolute; top: calc(50% + 1.6rem); translate: -50% 0;
+    color: var(--grey); white-space: nowrap;
+    &[data-end="0"] { left: 0; }
+    &[data-end="1"] { left: 100%; }
+    /* an end figure steps aside only where your mark's label would cover it */
+    &[data-covered] { visibility: hidden; }
+  }
+
+  /* where the arrow keys have got to, before placing (keyboard only: a
+     pointer gets no guide, so the placing is all by eye) */
+  .ballpark-guide {
+    position: absolute; top: calc(50% - 1rem); width: 2px; height: 2rem; translate: -1px 0;
+    background: var(--ink); opacity: 0.5; pointer-events: none; display: none;
+  }
+  .ballpark-line:not([data-done]):focus-visible .ballpark-guide { display: block; }
+
+  /* The two marks across the bar, the answer in black with its figure above,
+     yours in red with its figure below. They fade in together. */
+  .ballpark-mark {
+    position: absolute; top: calc(50% - 1.25rem); width: 4px; height: 2.5rem; translate: -2px 0;
+    background: var(--mark); color: var(--mark); opacity: 0; pointer-events: none;
+    & span { position: absolute; left: 50%; translate: -50% 0; white-space: nowrap; }
+    &[data-mark="target"] { --mark: var(--ink); & span { bottom: calc(100% + 0.35rem); } }
+    &[data-mark="guess"] { --mark: var(--accent); & span { top: calc(100% + 0.35rem); } }
+    .ballpark-line[data-done] & { opacity: 1; transition: opacity 0.3s ease; }
+  }
+
+  /* the result: the grade in the accent, the detail in grey under it, and
+     "Next figure"; it fades in, and holds its height so nothing moves */
+  .ballpark-after {
+    display: grid; justify-items: center; align-content: start; gap: 0.35rem; height: calc(1.4 * var(--text-l) + 2.8 * var(--text) + 1.9rem); text-align: center;
+    & .ballpark-next { margin-top: 0.6rem; padding: 0.3rem 0.8rem; background: var(--slot); color: var(--ink); }
+    &:not([data-done]) > * { visibility: hidden; }
+    &[data-done] > * { animation: ballpark-in 0.4s ease both; }
+  }
+  .ballpark-result { display: grid; gap: 0.35rem; }
+  .ballpark-grade { color: var(--accent); font-size: var(--text-l); letter-spacing: -0.01em; }
+  .ballpark-detail { color: var(--grey); }
+  @keyframes ballpark-in { from { opacity: 0; } }
+}

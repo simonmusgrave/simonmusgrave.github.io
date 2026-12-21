@@ -1,0 +1,48 @@
+/* five-cards: loaded after style.css and tool.css, joining their layers */
+@layer blocks {
+  /* the board, five flat blue squares by five, with the cards beside it: the
+     computer's level with its side, yours level with your own */
+  .five-cards-board {
+    --side: min(100cqh, 69cqw, 38rem); --cell: calc(var(--side) / 5); --card: calc(var(--side) * 0.19); --edge: calc(var(--side) * 1.05);
+    position: relative; width: calc(var(--side) * 1.45); height: var(--side);
+    & > * { position: absolute; top: 0; left: 0; }
+  }
+  .tool .five-cards-square {
+    display: grid; place-items: center; width: calc(var(--cell) * 0.98); height: calc(var(--cell) * 0.98);
+    translate: calc(var(--c) * var(--cell)) calc(var(--r) * var(--cell)); background: var(--blue); cursor: default; touch-action: manipulation;
+    &[data-can] { cursor: pointer; }
+    /* where each leader began */
+    &[data-home]::after { content: ""; grid-area: 1 / 1; width: 84%; height: 84%; border: calc(var(--cell) * 0.035) solid #fff; border-radius: 50%; }
+    &[data-on] { background: var(--yellow); }
+    &[data-go]::before { content: ""; grid-area: 1 / 1; z-index: 2; width: 26%; height: 26%; border-radius: 50%; background: var(--yellow); }
+  }
+  .five-cards-piece {
+    z-index: 1; display: grid; place-items: center; width: calc(var(--cell) * 0.98); height: calc(var(--cell) * 0.98);
+    translate: calc(var(--c) * var(--cell)) calc(var(--r) * var(--cell)); pointer-events: none;
+    &::before { content: ""; width: 56%; height: 56%; border-radius: 50%; background: #000; }
+    &[data-who="1"]::before { background: #fff; }
+    &[data-leader]::before { border-radius: 0; }
+    &[hidden] { display: none; }
+  }
+  /* the dot of a square with a piece to take lies on top of the piece */
+  .tool .five-cards-square[data-go][data-take] { z-index: 2; background: none; &::after { display: none; } }
+  .five-cards-label {
+    left: var(--edge); width: calc(var(--side) * 0.4); color: var(--grey); line-height: 1; text-align: center;
+    top: calc(var(--side) * var(--y));
+  }
+  /* a card: five small squares by five, turned round when it is the
+     computer's to use */
+  .tool .five-cards-card {
+    width: var(--card); height: var(--card); padding: calc(var(--card) * 0.1); background: var(--slot); cursor: default; touch-action: manipulation;
+    translate: calc(var(--edge) + var(--x) * var(--side)) calc(var(--y) * var(--side));
+    &[data-can] { cursor: pointer; }
+    &[data-on] { background: var(--yellow); }
+    & svg { width: 100%; height: 100%; rotate: var(--way); }
+    & .off { fill: #fff; }
+    & .to { fill: var(--blue); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .five-cards-piece { transition: translate 0.25s ease-in-out; }
+    .five-cards-card { transition: translate 0.35s ease-in-out; }
+  }
+}

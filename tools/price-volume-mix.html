@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Price, Volume, Mix · Simon Musgrave</title>
+  <meta name="description" content="Split a change in sales into price, volume and mix.">
+  <link rel="icon" href="../favicon.ico?v=2">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
+  <link rel="stylesheet" href="../style.css?v=6">
+  <link rel="stylesheet" href="tool.css?v=6">
+  <link rel="stylesheet" href="price-volume-mix.css?v=1">
+  <script src="../script.js?v=2" defer></script>
+  <script src="price-volume-mix.js?v=1" defer></script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5VM2JMB6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+</head>
+<body class="tool">
+<header class="tool-head">
+  <h1><a href="../">Simon Musgrave</a> &gt; <a href="./">Tools</a> &gt; <span>Price, Volume, Mix</span></h1>
+  <span class="tool-actions"><span class="tool-views" role="group" aria-label="Show"><button type="button" value="chart" aria-pressed="true">Chart</button><button type="button" value="figures" aria-pressed="false">Figures</button></span><button type="button" class="ledger-reset">Reset</button><button type="button" popovertarget="how">How it works</button></span>
+</header>
+
+<main>
+    <div id="how" class="how flow" popover>
+      <p>Enter the units sold and the price of each product for two periods, such as last year and this year, or budget and actual. The names of the periods can be changed. The last line gives the total units and the average price.</p>
+      <p>Price is the change in each price, applied to the units sold in the later period. Volume is the change in total units, at the average price of the earlier period. Mix is the rest: the effect of selling more or less of the dearer products. The three always add up to the change in sales.</p>
+      <p>Where a product has no earlier price, because it is new, its later price is used and its sales count as volume and mix. Volume and mix only mean something where the units of each product can be added together.</p>
+      <p>Rows can be pasted from a spreadsheet, with the name, units, price, units and price in that order. The result can be opened in the Bridge Chart Maker, which leaves any chart you already have there as it is. Reset puts back the example figures. Everything stays in your browser.</p>
+      <button type="button" popovertarget="how" popovertargetaction="hide">Close</button>
+    </div>
+    <noscript><p>This tool requires JavaScript, which is turned off in this browser.</p></noscript>
+
+  <figure class="ledger pvm" hidden aria-label="Price, volume and mix">
+    <div class="ledger-chart"></div>
+    <p class="ledger-note" aria-live="polite"></p>
+
+    <div class="ledger-scroll">
+      <div class="ledger-row ledger-names pvm-periods">
+        <span></span>
+        <input data-period="from" type="text" autocomplete="off" spellcheck="false" aria-label="Name of the earlier period">
+        <input data-period="to" type="text" autocomplete="off" spellcheck="false" aria-label="Name of the later period">
+        <span class="pvm-change"></span><span></span>
+      </div>
+      <div class="ledger-row ledger-names ledger-top" aria-hidden="true"><span>Product</span><span>Units</span><span>Price</span><span>Units</span><span>Price</span><span class="pvm-change">Change</span><span></span></div>
+      <ol class="ledger-rows" role="list"></ol>
+      <button type="button" class="ledger-row ledger-add"><span>Add a product</span></button>
+      <div class="ledger-row ledger-total"><span>Total</span><span data-out="q0"></span><span data-out="p0"></span><span data-out="q1"></span><span data-out="p1"></span><span class="pvm-change" data-out="change"></span><span></span></div>
+    </div>
+
+    <div class="ledger-actions">
+      <a class="ledger-button" data-out="bridge" href="bridge-chart-maker.html">Open as a bridge chart</a>
+      <button type="button" class="ledger-button" data-out="copy">Copy figures</button>
+    </div>
+  </figure>
+</main>
+
+</body>
+</html>

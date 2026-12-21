@@ -1,0 +1,30 @@
+/* gridlock: loaded after style.css and tool.css, joining their layers */
+@layer blocks {
+  /* a flat yellow board, six squares by six, with a half square standing out
+     on the right for the way out */
+  .gridlock-board {
+    --cell: min(100cqw / 6.5, 100cqh / 6, 7rem);
+    position: relative; width: calc(var(--cell) * 6.5); height: calc(var(--cell) * 6);
+    background: linear-gradient(var(--yellow) 0 0) 0 0 / calc(var(--cell) * 6) 100% no-repeat, linear-gradient(var(--yellow) 0 0) 100% calc(var(--cell) * 2) / calc(var(--cell) * 1) var(--cell) no-repeat;
+  }
+  .tool .gridlock-block {
+    position: absolute; top: 0; left: 0; width: calc(var(--cell) * var(--w)); height: calc(var(--cell) * var(--h));
+    translate: calc(var(--c) * var(--cell)) calc(var(--r) * var(--cell)); touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab;
+    &::before { content: ""; position: absolute; inset: calc(var(--cell) * 0.05); background: #000; }
+    &[data-main]::before { background: var(--accent); }
+    &[data-held] { cursor: grabbing; }
+    &:focus-visible { outline: 0; &::before { outline: 3px solid #fff; outline-offset: -6px; } }
+    .gridlock-board[data-still] & { cursor: default; }
+  }
+  @media (prefers-reduced-motion: no-preference) { .gridlock-block:not([data-held]) { transition: translate 0.18s ease-out; } }
+  /* the choices during a puzzle wait where the result will be, so nothing
+     moves */
+  .gridlock .game-after { position: relative; }
+  .gridlock-actions {
+    position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: center; gap: 0.5rem;
+    & button { padding: 0.3rem 0.8rem; background: var(--slot); color: var(--ink); }
+    & button:disabled { color: var(--grey); cursor: default; }
+    .gridlock .game-after:not([data-done]) > & { visibility: visible; }
+    .gridlock .game-after[data-done] > & { display: none; }
+  }
+}

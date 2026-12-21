@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lights Out · Simon Musgrave</title>
+  <meta name="description" content="Turn every square black, where each press also changes the squares beside it.">
+  <link rel="icon" href="../favicon.ico?v=2">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
+  <link rel="stylesheet" href="../style.css?v=6">
+  <link rel="stylesheet" href="../tools/tool.css?v=6">
+  <link rel="stylesheet" href="game.css?v=5">
+  <link rel="stylesheet" href="lights-out.css?v=1">
+  <script src="../script.js?v=2" defer></script>
+  <script src="lights-out.js?v=1" defer></script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5VM2JMB6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+</head>
+<body class="tool">
+<header class="tool-head">
+  <h1><a href="../">Simon Musgrave</a> &gt; <a href="./">Games</a> &gt; <span>Lights Out</span></h1>
+  <span class="tool-actions"><button type="button" class="game-reset">Reset</button><button type="button" popovertarget="how">How it works</button></span>
+</header>
+
+<main>
+    <div id="how" class="how flow" popover>
+      <p>Pressing a square switches it between yellow and black, along with the squares above, below and to either side of it. Turn the whole board black.</p>
+      <p>Every puzzle can be solved. The order of the presses makes no difference, and pressing the same square twice undoes it. The puzzles get harder as you solve more of them.</p>
+      <p>"In fewest" counts the puzzles you solved in the fewest presses possible. Your record stays in this browser only. Reset clears it.</p>
+      <button type="button" popovertarget="how" popovertargetaction="hide">Close</button>
+    </div>
+    <noscript><p>This game requires JavaScript, which is turned off in this browser.</p></noscript>
+
+  <figure class="game lights-out" hidden>
+    <p class="game-ask" aria-live="polite">Turn every square black.</p>
+    <div class="game-board"><div class="lo-board"></div></div>
+    <div class="game-after">
+      <div class="lo-actions"><button type="button" data-do="again">Start again</button><button type="button" data-do="new">New puzzle</button></div>
+      <p class="game-grade" aria-live="polite"></p>
+      <p class="game-detail"></p>
+      <button type="button" class="game-next">Next puzzle</button>
+    </div>
+    <dl class="game-record">
+      <div><dt>Solved</dt><dd data-stat="solved">0</dd></div>
+      <div><dt>In fewest</dt><dd data-stat="fewest">0</dd></div>
+    </dl>
+  </figure>
+</main>
+</body>
+</html>
